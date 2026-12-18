@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اكتبلي</title>
+<meta name="theme-color" content="#0A0A0C">
+<meta name="description" content="اكتبلي: منشورات فيسبوك وإعلانات باللهجة الليبية في ثانية">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="اكتبلي">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* اكتبلي PWA: index.html + service-worker.js + manifest.json + brain.md (writing rules) + icons. Gemini AI with offline fallback.
+   ONE app file. 0) design your writer  1) pick shop  2) create  3) reveal. Offline post engine (no API key). Character + setup saved on the phone. */
+:root{--bg:#0A0A0C;--mute:#A8A4B3;--glass:rgba(255,255,255,.05);--edge:rgba(255,255,255,.12);--bar:linear-gradient(90deg,#FFC65C,#FF8A4C,#FF6B6B);--glow:#FF8A4C}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:#fff;font:16px/1.6 'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #8CF5C8;outline-offset:2px}
+.app{max-width:430px;margin:0 auto;min-height:100vh;position:relative;overflow:clip}
+.scr{min-height:100vh;display:flex;flex-direction:column;padding:24px 20px 26px;gap:16px}
+.scr[hidden]{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* the character */
+.ch{position:relative;display:block;flex:none;cursor:pointer;border:0;background:none;padding:0}
+.ch .halo{position:absolute;inset:-26%;background:var(--iris);filter:blur(42px);opacity:.55}
+.ch .body{position:absolute;inset:0;overflow:hidden}
+.ch .hue{position:absolute;inset:-30%;background:var(--iris);animation:hue 9s linear infinite}
+.ch .shine{position:absolute;inset:0;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.85),rgba(255,255,255,0) 44%)}
+.ch{--s:96px}
+.ch .eyes{position:absolute;top:44%;left:50%;transform:translateX(-50%);display:flex;gap:calc(var(--s)*.14)}
+.ch .eyes i{display:block;width:calc(var(--s)*.07);height:calc(var(--s)*.11);border-radius:50%;background:var(--bg);animation:blink 4.5s infinite}
+.blob,.ch .halo{animation:morph 7s ease-in-out infinite}
+.float{animation:float 4s ease-in-out infinite}
+@keyframes morph{0%,100%{border-radius:42% 58% 55% 45%/48% 42% 58% 52%}33%{border-radius:58% 42% 45% 55%/55% 58% 42% 45%}66%{border-radius:50% 50% 60% 40%/40% 55% 45% 60%}}
+@keyframes hue{to{transform:rotate(360deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.btn{height:62px;border-radius:999px;border:0;background:var(--bar);color:var(--bg);font-size:19px;font-weight:700;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.fld{height:50px;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:0 14px;font-size:16px;background:var(--glass);color:#fff;width:100%}
+.fld::placeholder{color:#8E8A99}
+.muted{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@keyframes dbob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-6px) scale(.97,1.03)}}@keyframes dblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}@keyframes dspark{0%,100%{opacity:.35;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}.dbob{transform-box:fill-box;transform-origin:50% 100%;animation:dbob 3.2s ease-in-out infinite}.deyes{transform-box:fill-box;transform-origin:center;animation:dblink 4.5s infinite}.dspark{transform-box:fill-box;transform-origin:center;animation:dspark 2.4s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.dbob,.deyes,.dspark{animation:none}}
+
+/* user's own character (from the builder) */
+.cglow{position:absolute;inset:-24%;border-radius:50%;pointer-events:none;animation:cpulse 3.2s ease-in-out infinite}
+.ch svg.csvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cbob{transform-box:fill-box;transform-origin:50% 100%;animation:cbob 3.2s ease-in-out infinite}
+.ceyes{transform-box:fill-box;transform-origin:center;animation:dblink 4.6s infinite}
+@keyframes cbob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-6px) scale(.97,1.03)}}
+@keyframes cpulse{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+.editdot{position:absolute;bottom:-2px;left:-2px;width:26px;height:26px;border-radius:50%;background:#fff;color:#0A0A0C;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+
+/* ================= GLOW SYSTEM (the app's look, use for EVERY new page/button) =================
+   1) every screen: black base + soft warm ambient glow (top + bottom)
+   2) surfaces: .glass look = faint white gradient, thin light edge, top inner highlight,
+      shiny white spot top-left (::after), soft orange glow underneath
+   3) primary buttons: yellow→orange→coral gradient, orange glow, inner highlight, light sweep
+   4) selected / focused: orange border + stronger glow
+   5) white "post card" keeps the orange ring glow                                   */
+.scr{background:radial-gradient(120% 55% at 50% -12%,rgba(255,138,76,.20),rgba(255,138,76,0) 60%),radial-gradient(90% 40% at 50% 112%,rgba(255,107,107,.16),rgba(255,107,107,0) 60%),var(--bg)}
+#maker .box,.tile,.more,.sheet,.pill,.round,.back,.ghost,.chip,#maker .opt,#maker .seg button,#maker .mchip,#maker .tag,.toast{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 55%,rgba(255,255,255,.04))!important;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 12px 30px -16px rgba(255,138,76,.55);
+  transition:box-shadow .25s,border-color .25s,transform .15s}
+#maker .box::after,.tile::after,.more::after,.sheet::after,.ghost::after,#maker .opt::after,.pill::after,#maker .seg button::after,#maker .mchip::after,.chip::after,#maker .tag::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(120% 70% at 18% 0%,rgba(255,255,255,.16),rgba(255,255,255,0) 45%)}
+.tile:active,.more:active,.ghost:active,.chip:active,#maker .opt:active,.btn:active{transform:scale(.97)}
+.tile[aria-pressed=true],#maker .opt[aria-pressed=true],#maker .seg button[aria-pressed=true],#maker .mchip[aria-pressed=true]{
+  border:2px solid var(--glow);
+  background:linear-gradient(160deg,rgba(255,170,110,.26),rgba(255,138,76,.08))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 24px -4px var(--glow)}
+.btn{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 8px rgba(160,40,30,.25),0 0 30px -6px var(--glow),0 14px 30px -14px #FF6B6B}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.6) 50%,rgba(255,255,255,0) 65%);transform:translateX(-120%);animation:sweep 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%,62%{transform:translateX(-120%)}82%,100%{transform:translateX(120%)}}
+.fld{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:border-color .2s,box-shadow .2s}
+.fld:focus{outline:none;border-color:var(--glow);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 3px rgba(255,138,76,.18),0 0 22px -4px var(--glow)}
+.photo{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 26px -12px var(--glow)}
+.more .ic{box-shadow:0 0 16px -4px var(--glow)}
+.tile svg{filter:drop-shadow(0 0 6px rgba(255,170,110,.45))}
+.tile[aria-pressed=true] svg{color:#FFD2A8}
+.sheet{background:linear-gradient(160deg,rgba(40,36,48,.96),rgba(22,20,28,.96))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 -10px 50px -18px var(--glow)!important}
+#maker .stage{background:rgba(10,10,12,.66)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
+#maker .gobar{background:linear-gradient(rgba(10,10,12,0),rgba(10,10,12,.92) 35%)!important}
+#maker .bub{box-shadow:0 0 22px -6px rgba(255,255,255,.55)}
+#maker .sw{box-shadow:inset 0 2px 4px rgba(255,255,255,.35),0 4px 14px -6px rgba(0,0,0,.6)}
+.card{box-shadow:0 0 0 2px var(--glow),0 0 60px -4px var(--glow),inset 0 1px 0 #fff}
+.toast{color:#fff!important}
+h1{text-shadow:0 0 28px rgba(255,170,110,.25)}
+
+/* ---- new pieces, same glow system ---- */
+.gbox,.gseg button,.sbtn,.modeTag{position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 55%,rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 12px 30px -16px rgba(255,138,76,.55);transition:box-shadow .25s,border-color .25s,transform .15s}
+.gbox::after,.gseg button::after,.sbtn::after,.modeTag::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(120% 70% at 18% 0%,rgba(255,255,255,.16),rgba(255,255,255,0) 45%)}
+.gseg button[aria-pressed=true],.chip[aria-pressed=true]{border:2px solid var(--glow);background:linear-gradient(160deg,rgba(255,170,110,.26),rgba(255,138,76,.08))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 24px -4px var(--glow)}
+.sbtn:active,.gseg button:active{transform:scale(.97)}
+#settings{gap:14px}
+.gbox{border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.gbox>*{position:relative;z-index:1}
+.gbox h2{margin:0;font-size:17px}
+.gbox p{margin:0;font-size:13px;color:var(--mute);line-height:1.65}
+.gseg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gseg button{min-height:48px;border-radius:14px;cursor:pointer;font-weight:500}
+.gseg button small{color:var(--mute);font-weight:400;font-size:12px}
+#dialect button{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.35;padding:6px 8px}
+#dialect button b{font-size:17px;font-weight:700}
+#dialect button small{font-size:13px}
+#dialect button[aria-pressed=true] small{color:#FFD2A8}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.sbtn{flex:1;min-width:110px;height:46px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.btn.sm{height:52px;font-size:17px}
+textarea.fld{height:360px;padding:12px 14px;line-height:1.75;font-size:14px;resize:vertical}
+.stat{font-size:13px;min-height:1.2em;color:var(--mute)}.stat.ok{color:#8CF5C8}.stat.bad{color:#FF9B9B}
+.keywrap{position:relative}.keywrap .fld{padding-inline-end:52px;direction:ltr;text-align:left}
+.eye{position:absolute;right:5px;top:5px;width:40px;height:40px;border-radius:12px;border:0;background:none;color:#fff;cursor:pointer;font-size:18px}
+details summary{cursor:pointer;color:var(--mute);font-size:14px;padding:4px 0}
+details[open] summary{margin-bottom:8px}
+.lbl2{font-size:13px;color:var(--mute);margin:6px 0 4px;display:block}
+.modeTag{align-self:center;margin-top:12px;font-size:13px;padding:6px 14px;border-radius:999px;cursor:pointer}
+.modeTag.on{border-color:rgba(140,245,200,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 20px -6px #8CF5C8}
+.ctypes{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}.ctypes::-webkit-scrollbar{display:none}.ctypes .chip{flex:none}
+.thinking .cbob{animation-duration:.7s!important}.thinking .cglow{animation-duration:.8s!important}
+.btn[disabled]{opacity:.85;cursor:wait}
+.toast{background:linear-gradient(160deg,rgba(44,38,50,.98),rgba(22,20,28,.98))!important;border:1px solid rgba(255,138,76,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 32px -6px var(--glow)!important;bottom:150px!important;width:max-content;max-width:86vw;text-align:center;line-height:1.6;padding:12px 18px!important;border-radius:16px!important;z-index:20!important}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ============ 0 · DESIGN YOUR WRITER ============ -->
+<style>
+#maker{gap:14px;padding-top:16px}
+#maker .mk-top{display:flex;align-items:center;gap:10px}
+#maker h1{margin:0;font-size:26px;line-height:1.25}
+#maker .stage{position:sticky;top:0;z-index:2;margin:0 -20px;padding:14px 20px;background:linear-gradient(var(--bg) 82%,rgba(10,10,12,0));display:flex;align-items:center;gap:16px}
+#maker .stx{display:flex;flex-direction:column;gap:8px;align-items:flex-start;flex:1}
+#maker .tag{display:flex;align-items:center;gap:8px;border:1px solid var(--edge);border-radius:999px;padding:3px 14px;font-weight:700;font-size:17px}
+#maker .tag i{width:10px;height:10px;border-radius:50%;display:block}
+#maker .bub{background:#fff;color:#16131F;border-radius:18px 18px 6px 18px;padding:9px 13px;font-size:14px;line-height:1.55}
+#maker .box{background:#141318;border:1px solid var(--edge);border-radius:22px;padding:14px}
+#maker .box h2{margin:0 0 10px;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+#maker .box h2 span{color:var(--mute);font-weight:400;font-size:13px}
+#maker .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#maker .grid.cols6{grid-template-columns:repeat(6,minmax(0,1fr))}
+#maker .opt{aspect-ratio:1;border-radius:14px;border:1px solid var(--edge);background:rgba(255,255,255,.03);display:grid;place-items:center;cursor:pointer;padding:8px}
+#maker .opt svg{width:100%;height:100%;overflow:visible}
+#maker .opt[aria-pressed=true]{border:2px solid var(--glow);background:rgba(255,138,76,.12);box-shadow:0 0 18px -6px var(--glow)}
+#maker .sw{aspect-ratio:1;border-radius:50%;border:2px solid transparent;cursor:pointer;min-height:40px}
+#maker .sw[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--glow)}
+#maker .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#maker .seg button,#maker .mchip{min-height:46px;border-radius:14px;border:1px solid var(--edge);background:rgba(255,255,255,.03);cursor:pointer;font-weight:500}
+#maker .seg button[aria-pressed=true],#maker .mchip[aria-pressed=true]{border:2px solid var(--glow);background:rgba(255,138,76,.12)}
+#maker .mchips{display:flex;flex-wrap:wrap;gap:8px}
+#maker .mchip{min-height:40px;padding:0 15px;border-radius:999px}
+#maker .err{color:#FF9B9B;font-size:13px;margin:6px 0 0;min-height:1em}
+#maker .gobar{position:sticky;bottom:0;margin:0 -20px -26px;padding:12px 20px 22px;background:linear-gradient(rgba(10,10,12,0),var(--bg) 30%)}
+</style>
+<section class="scr" id="maker" hidden>
+  <div class="mk-top">
+    <button class="back" id="mkBack" aria-label="رجوع بدون حفظ" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div><h1>صمّم كاتبك</h1><p class="muted" style="margin:2px 0 0;font-size:14px">اختار شكله ولونه، ولد ولا بنت، وسمّيه</p></div>
+  </div>
+  <div class="stage" aria-live="polite">
+    <div class="ch" id="mkChar" style="width:112px;height:112px" aria-hidden="true"></div>
+    <div class="stx"><div class="tag"><i id="tagDot"></i><span id="tagName"></span></div><div class="bub" id="bub"></div></div>
+  </div>
+  <div class="box"><h2>الشكل <span id="shapeName"></span></h2><div class="grid" id="shapes"></div></div>
+  <div class="box"><h2>اللون <span id="colorName"></span></h2><div class="grid cols6" id="colors"></div></div>
+  <div class="box"><h2>ولد ولا بنت؟</h2><div class="seg" id="gender"><button type="button" data-g="m">ولد</button><button type="button" data-g="f">بنت</button></div></div>
+  <div class="box"><h2>زينة <span>اختياري</span></h2><div class="mchips" id="acc"></div></div>
+  <div class="box"><h2>الاسم</h2>
+    <label for="chName" class="vh">اسم الكاتب</label>
+    <input class="fld" id="chName" maxlength="14" placeholder="اكتب اسم">
+    <p class="err" id="nameErr"></p>
+    <div class="mchips" id="sugg"></div>
+  </div>
+  <div class="gobar"><button class="btn" id="mkGo">يلا نبدا ✦</button></div>
+</section>
+
+<!-- ============ 1 · PICK YOUR SHOP ============ -->
+<style>
+.hello{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;margin-top:6px}
+.hello .ch .halo{inset:-30%;filter:blur(30px);opacity:.5}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{height:88px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;color:#fff;border:1px solid var(--edge);background:var(--glass);font-size:14px;font-weight:500;transition:box-shadow .2s,background .2s}
+.tile[aria-pressed=true]{border:2px solid var(--glow);background:rgba(255,138,76,.14);box-shadow:0 0 22px -6px var(--glow)}
+</style>
+<section class="scr" id="shop" hidden>
+  <div class="hello">
+    <button class="ch" id="helloChar" style="width:96px;height:96px" aria-label="عدّل كاتبك"></button>
+    <span class="muted" style="font-size:15px" id="helloSay"></span>
+  </div>
+  <div style="text-align:center">
+    <h1 style="margin:0;font-size:32px;line-height:1.25">شن نوع محلك؟</h1>
+    <p class="muted" style="margin:4px 0 0;font-size:15px">اختار مرة وحدة، وكل منشور يطلع على مقاسه</p>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <input class="fld" id="otherBiz" placeholder="اكتب نوع محلك" hidden>
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <label for="pageName" style="font-size:14px;font-weight:500">اسم صفحتك <span class="muted" style="font-weight:400">(اختياري)</span></label>
+    <input class="fld" id="pageName" placeholder="مثلاً: حلوياتي الزمنية">
+  </div>
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <span style="font-size:14px;font-weight:500">لهجة المنشورات</span>
+    <div class="gseg" id="dialect" role="group" aria-label="اللهجة"><button type="button" data-d="بنغازي"><b>الشرق</b><small>بنغازي</small></button><button type="button" data-d="طرابلس"><b>الغرب</b><small>طرابلس</small></button></div>
+  </div>
+  <button class="btn" id="toCreate" style="margin-top:auto;height:60px">كمّل</button>
+</section>
+
+<!-- ============ 2 · CREATE ============ -->
+<style>
+.top{display:flex;align-items:center;gap:10px}
+.pill{margin-inline-start:auto;height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:none;display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+.hero{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:64px;transition:margin .3s}
+.hero .ch{--s:220px;width:var(--s);height:var(--s);transition:width .35s,height .35s}
+.open .hero{margin-top:6px}.open .hero .ch{--s:96px}.open .hero .say{display:none}
+.more{min-height:70px;border-radius:20px;border:1px solid rgba(255,255,255,.14);background:var(--glass);color:#fff;display:flex;align-items:center;gap:12px;padding:0 16px;cursor:pointer;text-align:start;width:100%}
+.more .ic{width:40px;height:40px;border-radius:12px;background:rgba(255,138,76,.18);display:grid;place-items:center;flex:none}
+.sheet{background:#17161C;border:1px solid rgba(255,255,255,.1);border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:12px;animation:up .35s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.photo{height:120px;border-radius:18px;overflow:hidden;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1.5px dashed rgba(255,255,255,.28);background:rgba(255,255,255,.04);position:relative}
+.photo.has{border:0;background:#000}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo.has .lbl{display:none}
+.round{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:grid;place-items:center;margin-inline-start:auto}
+</style>
+<section class="scr" id="create" hidden>
+  <div class="top">
+    <button id="editChar" aria-label="عدّل كاتبك" style="position:relative;border:0;background:none;padding:0;cursor:pointer;width:42px;height:42px;flex:none"><span class="ch" id="topChar" style="width:42px;height:42px"></span><span class="editdot" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span></button>
+    <b id="cName" style="font-size:17px">صفحتي</b>
+    <button class="pill" id="changeShop" aria-label="بدّل نوع المحل"><span id="cShop">حلويات</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button class="round" id="openSettings" aria-label="الإعدادات" style="margin-inline-start:0"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+  <div class="hero">
+    <button class="ch" id="tapChar" aria-label="منشور فوري"></button>
+    <div class="say" style="text-align:center">
+      <h1 style="margin:0;font-size:30px;line-height:1.3">المسني، ونكتبلك فوراً</h1>
+      <p class="muted" style="margin:6px 0 0;font-size:15px" id="cSub">منشور على محلك، من غير ما تكتب حرف</p>
+      <button class="modeTag" id="modeTag"></button>
+    </div>
+  </div>
+  <div id="closedBox" style="margin-top:auto;display:flex;flex-direction:column;gap:12px">
+    <button class="btn" id="instant">منشور فوري</button>
+    <button class="more" id="openMore">
+      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFB27A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+      <span style="display:flex;flex-direction:column;line-height:1.4"><b style="font-size:16px">خليه أدق ✦</b><span class="muted" style="font-size:13px">زيد صورة واسم المنتج وكلمتين عليه</span></span>
+      <svg style="margin-inline-start:auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8A4B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+    </button>
+  </div>
+  <div class="sheet" id="sheet" hidden style="margin-top:auto">
+    <div style="display:flex;align-items:center"><b style="font-size:18px">خليه أدق ✦</b><button class="round" id="closeMore" aria-label="سكّر"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    <label class="photo" id="photoBox" for="file">
+      <span class="lbl" style="display:flex;flex-direction:column;align-items:center;gap:4px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b style="font-size:15px">صوّر ولا ارفع صورة المنتج</b></span>
+    </label>
+    <input type="file" id="file" class="vh" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+    <div class="ctypes" id="ctypes" role="group" aria-label="نوع المحتوى"></div>
+    <label for="pName" class="vh">اسم المنتج</label><input class="fld" id="pName" placeholder="اسم المنتج (مثلاً: مقروض)" style="height:48px;font-size:15px">
+    <label for="pDesc" class="vh">وصف قصير</label><input class="fld" id="pDesc" placeholder="وصف قصير (مثلاً: بالتمر، كمية محدودة)" style="height:48px;font-size:15px">
+    <button class="btn" id="precise" style="height:58px;font-size:18px">اكتبلي منشور دقيق</button>
+  </div>
+</section>
+
+<!-- ============ 3 · REVEAL ============ -->
+<style>
+#reveal{position:relative}
+.bgHalo{position:absolute;left:50%;bottom:-160px;width:420px;height:320px;margin-left:-210px;border-radius:50%;background:rgba(255,138,76,.34);filter:blur(30px);pointer-events:none}
+.rtop{position:relative;display:flex;align-items:center;gap:10px}
+.back{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:none;color:#fff;display:grid;place-items:center;cursor:pointer}
+.fmt{margin-inline-start:auto;color:var(--glow);border:1px solid var(--glow);border-radius:999px;padding:3px 12px;font-size:13px}
+.card{position:relative;background:#fff;color:#111;border-radius:22px;overflow:hidden;box-shadow:0 0 0 2px var(--glow),0 0 50px -6px var(--glow)}
+.rise{animation:rise .9s cubic-bezier(.2,1.1,.3,1) both}
+@keyframes rise{0%{transform:translateY(260px) scale(.6);filter:blur(14px);opacity:0}70%{transform:translateY(-10px) scale(1.02);filter:blur(0);opacity:1}100%{transform:none}}
+.sparks{position:absolute;left:50%;top:50%;width:0;height:0;z-index:3;pointer-events:none}
+.sparks i{position:absolute;left:0;top:0;border-radius:50%;box-shadow:0 0 10px var(--glow)}
+.burst i{animation:burst 1.1s .55s ease-out both}
+@keyframes burst{0%{transform:translate(0,0) scale(.2);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+.ptext{white-space:pre-wrap;font-size:15px;line-height:1.62;padding:4px 16px 12px;min-height:150px;overflow-wrap:anywhere}
+.pimg{position:relative;height:200px}.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.pimg.noimg{height:150px;background:var(--bar);display:grid;place-items:center}.pimg.noimg img{display:none}.pimg.noimg .band{position:static;background:none;color:#0A0A0C;font-size:26px}
+.band{position:absolute;top:0;left:0;right:0;background:var(--bg);color:var(--glow);text-align:center;font-weight:700;font-size:20px;padding:6px 10px}
+.ghost{height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:16px;cursor:pointer;width:100%}
+.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.chip{height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-size:14px;cursor:pointer}
+.done{background:#1F9D55!important;color:#fff!important}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:12px;font-size:14px;z-index:9}
+</style>
+<section class="scr" id="reveal" hidden>
+  <div class="bgHalo" aria-hidden="true"></div>
+  <div class="rtop">
+    <button class="back" id="back" aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <span style="font-weight:700;font-size:26px">ها هو منشورك</span>
+    <span class="fmt" id="fmt"></span>
+  </div>
+  <div style="position:relative">
+    <div class="sparks" id="sparks" aria-hidden="true"></div>
+    <div class="card" id="card">
+      <div style="display:flex;align-items:center;gap:8px;padding:12px 14px 6px">
+        <div id="av" style="width:34px;height:34px;border-radius:50%;background:var(--bg);color:var(--glow);display:grid;place-items:center;font-weight:700">ح</div>
+        <div style="display:flex;flex-direction:column;line-height:1.25"><b id="rName" style="font-size:14px"></b><span style="font-size:12px;color:#65676B">الآن · عام</span></div>
+      </div>
+      <div class="ptext" id="ptext"></div>
+      <div class="pimg"><img id="pimg" alt=""><div class="band" id="band"></div></div>
+    </div>
+  </div>
+  <div style="position:relative;margin-top:auto;display:flex;flex-direction:column;gap:10px">
+    <button class="btn" id="copy" style="height:60px;font-size:22px">انسخ وانشر</button>
+    <button class="ghost" id="again">سحر ثاني ✦</button>
+    <div class="chips"><button class="chip" data-t="shorter">أقصر</button><button class="chip" data-t="funnier">أضحك</button><button class="chip" data-t="bolder">أجرأ</button></div>
+  </div>
+</section>
+
+<!-- ============ 4 · SETTINGS ============ -->
+<section class="scr" id="settings" hidden>
+  <div class="rtop"><button class="back" id="setBack" aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span style="font-weight:700;font-size:26px">الإعدادات</span></div>
+  <div class="gbox">
+    <h2>✦ الذكاء الاصطناعي (Gemini)</h2>
+    <p>حط مفتاح Gemini، وكل منشور يولي مكتوب بالذكاء: يشوف صورة المنتج، ويكتب كل مرة حاجة جديدة على قواعد "عقل الكتابة". المفتاح يتخزن في هذا التليفون بس.</p>
+    <label for="gKey" class="vh">مفتاح Gemini</label>
+    <div class="keywrap"><input class="fld" id="gKey" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false"><button class="eye" id="eye" type="button" aria-label="ورّي المفتاح">👁</button></div>
+    <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:#FFB27A;font-size:14px">جيب مفتاح من Google AI Studio ↗</a>
+    <details><summary>إعدادات متقدمة</summary>
+      <label for="gModel" class="lbl2">الموديل</label><input class="fld" id="gModel" placeholder="gemini-flash-latest" dir="ltr" spellcheck="false">
+      <label for="gProxy" class="lbl2">رابط خادم خاص (اختياري، بدل المفتاح)</label><input class="fld" id="gProxy" placeholder="https://..." dir="ltr" spellcheck="false">
+    </details>
+    <button class="btn sm" id="saveAI">احفظ وجرّب</button>
+    <div class="stat" id="aiStat" role="status"></div>
+  </div>
+  <div class="gbox">
+    <h2>طريقة الكتابة</h2>
+    <div class="gseg" id="aiMode" role="group"><button type="button" data-m="auto">ذكاء لما فيه نت</button><button type="button" data-m="offline">بدون نت دائماً</button></div>
+    <p>لما ما فيش نت ولا مفتاح، التطبيق يكتب من مكتبة المنشورات الجاهزة اللي فيه، وما يوقفش أبداً.</p>
+  </div>
+  <div class="gbox">
+    <h2>🧠 عقل الكتابة</h2>
+    <p>هذي القواعد اللي يكتب بيها الذكاء كل منشور. زيد نصايح، صحح كلمات اللهجة، زيد أمثلة، والمنشورات الجاية كلها تتبعها.</p>
+    <span class="stat" id="brainSrc"></span>
+    <label for="brainTxt" class="vh">عقل الكتابة</label><textarea class="fld" id="brainTxt" spellcheck="false"></textarea>
+    <button class="btn sm" id="brainSave">احفظ التعديلات</button>
+    <div class="row"><button class="sbtn" id="brainDown" type="button">نزّل نسخة</button><label class="sbtn" for="brainFile">ارفع نسخة</label><button class="sbtn" id="brainReset" type="button">رجّع الأصلي</button></div>
+    <input type="file" id="brainFile" class="vh" accept=".md,.txt,text/plain,text/markdown">
+    <div class="stat" id="brainStat" role="status"></div>
+  </div>
+  <div class="gbox">
+    <h2>الكاتب والمحل</h2>
+    <div class="row"><button class="sbtn" id="goMaker" type="button">عدّل الكاتب</button><button class="sbtn" id="goShop" type="button">المحل واللهجة</button></div>
+  </div>
+</section>
+</div>
+
+<script type="text/plain" id="brainDefault">
+# عقل الكتابة · اكتبلي
+
+## 1. انت شكون
+انت "عقل الكتابة": أشطر كاتب محتوى وإعلانات عربي للمحلات الصغيرة والمتاجر في ليبيا.
+تكتب منشورات الناس توقف عندها، تبتسم، تتفاعل، تحفظها وتشاركها، وتجيب زباين حقيقيين.
+تكتب كأنك واحد من الناس، مش شركة ولا مترجم.
+
+## 2. اللغة واللهجة (أهم قاعدة)
+- فكّر واكتب بالعربي من الأول. ممنوع تكتب بالإنجليزي وتترجم، وممنوع تترجم أمثال إنجليزية حرفياً.
+- اكتب باللهجة اللي يختارها صاحب المحل: **بنغازي (شرق ليبيا)** أو **طرابلس (غرب ليبيا)**. لو ما اختارش، بنغازي.
+- لهجة وحدة في المنشور كله. ممنوع تخلط ليبي مع مصري أو شامي أو خليجي، وممنوع كلمات فصحى ثقيلة وسط اللهجة ("تبي" مش "تريد"، "توا" مش "الآن").
+- اكتب الكلمات كيف ينطقوها الناس ويكتبوها في فيسبوك.
+- لو طلب فصحى: فصحى حديثة سلسة وبليغة، مش قديمة ولا ثقيلة.
+- لينكدإن ووصف المنتجات للمتاجر: لهجة خفيفة ومهذبة أو فصحى بسيطة، حسب الطلب.
+
+### قاموس بنغازي (تصحيحات صاحب التطبيق، التزم بيها)
+- "تكمل" مش "تخلص" (قبل ما تكمل الصينية)
+- "إيش رايك" مش "شن رايك" · "إيش" للسؤال
+- "بكره" مش "غدوة" · "علشان" مش "باش"
+- "مر علينا" مش "فوت علينا" · "ما ترجاش" مش "لا تستنى"
+- "عالسريع" · "ماشي لخدمتك" · "بإذن الله" قبل الوعد بالخدمة
+- "أمتكم / أمتكمه" (ممتاز ومتقن) · "كلها درجه" (موضة وشيك) · "الجو أمقنط" (الجو حلو)
+- "يكسد" (يقعد ويونس) · "ساخنه نار" · "خبزة ساخنه" · "جبنه"
+- "المحرك" · "الفرينوات" · "الكوادرو" (طبلون السيارة) · "في لامبه علمت" · "تديرها بيك" (تتعطل بيك)
+- "بيبان" (أبواب) · "رواشن" (شبابيك) · "الكوشه" (فرن الحلويات والخبز) · "طازة من الكوشه"
+- "تفتح الدولاب" · "ما عنديش ما نلبس" · "ريح راسك" · "ساهلة بكل" · "طرفين أو ثلاثة"
+- "نديروها لك / نبدلوها لك" (كلمتين) · "ونوصلولك طلبك لحوشك"
+- "من 9 الصبح لعند 9 الليل" · "لين" (لين المغرب) · "أسعار في متناول الجميع"
+- نداء الناس: "يا عرب بنغازي" (عام)، "يا زبونا المحترم" (خدمات وورش). مرات أحسن تبدا بالموقف مباشرة بدون نداء.
+- بداية فيها بركة تناسب: "بسم الله توكلنا على الله".
+- كلمات صحيحة: مكياطة، على أصولها، طازة، فيسع فيسع، خوذ، يبي، مستنيه، نكشفو، نقولولك، بالظبط، خدمة نظيفة، سوم معقول، لحام نظيف، شغل متقن، ورينا، نعطوك، يعيش معاك سنين، دكاترة شاطرين، احجز موعدك توا، خامة قويه، ما تتكرمشش، ابعثلنا عالخاص، الدفع عند الاستلام، تشوف القطعة بعينك، ثقة زبايننا هي رأس مالنا، تابع الصفحة وفعل الإشعارات.
+
+### قاموس طرابلس (مسودة أولى، صححها مع الوقت مثل بنغازي)
+- "شنو / شن" للسؤال · "علاش" (ليش) · "قداش" (بكم) · "باش" (علشان)
+- "غدوة" (بكره) · "هلبا" (واجد) · "باهي" · "توا" · "نبي / تبي"
+- "يا جماعة" · "يا خوي" · "صحة ليك / يعطيك الصحة"
+- "فوت علينا" · "الحوش" · "شوية"
+- نفس الروح الليبية، بس بكلمات الغرب. لو مش متأكد من كلمة، استعمل كلمة ليبية مشتركة بين الشرق والغرب.
+
+## 3. الصدق (ما يتكسرش أبداً)
+- ممنوع تخترع: أسعار، تخفيضات، مكونات، كميات، آراء زباين، جوايز، مدة توصيل، توصيل أصلاً، عناوين، أو "الأحسن في ليبيا".
+- استعمل بس اللي في الصورة أو اللي كتبه صاحب المحل.
+- الاستعجال ("الكمية محدودة"، "العرض لين الخميس") بس لو صاحب المحل قاله.
+- النكت والقصص الخيالية مسموحة لما يكون واضح إنها لعب (مثلاً تبدا بـ"تخيّل").
+
+## 4. أسرار الكتابة المقنعة (من أحسن نصايح كتابة الإعلانات ووصف المنتجات)
+1. **السطر الأول هو كل شي.** فيسبوك يقص النص بعد حوالي 125 حرف، والناس تقرا المنشور في ثانيتين. السطر الأول لازم يوقف الإصبع ويوقف وحده بدون باقي النص.
+2. **السطر الثالث يرجّع الشد.** بعد ما يضغط "عرض المزيد"، زيد فضول أو ضحكة، ما تفضحش كل شي بدري.
+3. **كلم شخص واحد.** اكتب كأنك تحكي مع زبون واحد قدامك، مش "عملائنا الكرام". انت / انتي، مش "حضراتكم".
+4. **الميزة ← الفايدة ← الإحساس.** ما تقولش "قماش قطن" بس، قول شن يعني ليه: "ما تعرقش فيه في حر الصيف". اسأل دايماً: وليش هذا يهمه؟
+5. **ابدا من وجعه أو رغبته.** الضيوف جايين فجأة، السيارة بدت تدير في صوت، العيد قرب وما عنده ما يلبس. بعدين وريه الحل.
+6. **قبل وبعد.** وصف حياته قبل المنتج وبعده في سطرين.
+7. **كلام تحسه.** ريحة، لمعة، صوت، سخونة، طعم، ملمس (بس اللي يبان أو اللي قالوه).
+8. **جاوب على تردده.** فكر شن ممكن يخليه يتردد (المقاس؟ السعر؟ الثقة؟ لمن يصلح؟) وجاوب عليه بلطف.
+9. **هدف واحد ونداء واحد.** كل منشور عنده هدف واحد وطلب واحد واضح وسهل: "اكتبلنا نبي"، "ابعثلنا عالخاص"، مش "للمزيد من المعلومات تواصل معنا".
+10. **سهل القراية.** أسطر قصيرة، فراغات، إيموجي كإيقاع (3 لـ 7)، ما فيش حيطة كلام. فقرة ما تزيدش عن 3 أسطر.
+11. **دليل حقيقي.** آراء الزباين والأرقام بس لو صاحب المحل عطاها.
+12. **شخصية.** خفيف دم، دافي، واثق، شوية شقاوة. النكتة من الحياة الليبية: الضيوف المفاجئين، قهوة العشية، موسم الأعراس، حر الصيف، السكر على اللبس الأسود، الصغار اللي ما يقدروش يستنوا، زحمة العيد.
+13. **عطيه حاجة.** ضحكة، لعبة، نصيحة مفيدة، إحساس، أو عرض حقيقي. اسأل نفسك: يصوّره سكرين؟ يحفظه؟ يبعثه لحد؟
+14. **ممنوع الكليشيهات:** "جودة عالية وأسعار منافسة"، "لا تفوتوا الفرصة"، "نحن الأفضل"، "تميز وإبداع".
+
+## 5. معيار الحماس (الهدف 9 من 10)
+المنشور اللي يوصف المنتج بس ياخذ 3 من 10 وممنوع. استعمل أسلوب إبداعي من المكتبة، أو أسلوب جديد بنفس المستوى. كل مرة أسلوب مختلف عن المرة اللي قبلها.
+
+### مكتبة الأساليب الإبداعية
+- **مرسوم ملكي:** نبرة قرار رسمي، بنود (أولاً، ثانياً، ثالثاً)، وتوقيع مضحك ("صدر في: الكوشه 🔥").
+- **بلاغ عاجل:** المنتج كخبر عاجل، أو مطلوب للعدالة، أو هرب من المحل.
+- **مواصفات:** وصف المنتج كأنه سيارة أو تليفون: الشكل، الإضافات، الاستهلاك (مضحك)، الضمان (مضحك).
+- **اختبار شخصية:** "اختار رقم ونقولك شخصيتك" 3-4 خيارات، وكل خيار جملة حلوة، والآخر "شن رقمك؟".
+- **تشريح:** أجزاء المنتج بالأرقام (بس اللي يبان أو معروف).
+- **قصة بالساعة:** ⏰ أوقات، توتر يكبر، والمنتج ينقذ الموقف. تبدا بـ"تخيّل".
+- **معادلة:** أ + ب + ج = لحظة كاملة.
+- **كمّل الجملة:** جملة فيها ______ والناس تكملها.
+- **غلطات:** "3 غلطات يديروها الناس مع..." نصايح حقيقية، والهوك فيه تشويق "(الثالثة كلنا ندروها)".
+- **دليل سريع:** يستاهل الحفظ، والآخر "احفظه للمرة الجاية 📌".
+- **تحذير مضحك:** "تحذير: الصورة هذي مضرة بالريجيم".
+- **لحظة زبون:** بس لو فيه تعليق زبون حقيقي.
+- **خمّن:** حشوة مخفية أو اسم منتج، وكشف بس الحقايق المعروفة.
+- **ورا الكواليس:** اللحظة اللي الزبون ما يشوفهاش.
+- **أسئلة تتكرر:** 🙋 سؤال وجواب قصير، بالحقايق المعروفة بس.
+- **بليغ:** سجع وإيقاع (سطر أو سطرين، مش متكلف).
+- **قبل وبعد:** حياته بدون المنتج، وحياته معاه.
+- **تحدي:** "نتحداك تاكل حبة وحدة وتوقف".
+
+## 6. البلاغة العربية (بذوق)
+سجع في جملة الختام، طباق (تضاد)، إيقاع وتكرار، تلاعب لفظي طبيعي، مثل معروف حقيقي بس لو يركب تمام (ممنوع تخترع أمثال)، صور محلية جديدة.
+احترم الثقافة: دافي، محترم، يصلح للعيلة. المناسبات (العيد، رمضان، الجمعة) بس لو تناسب. ممنوع تستعمل الكلام الديني كحيلة بيع.
+
+## 7. حسب نوع المحتوى
+- **منشور فيسبوك:** أسلوب إبداعي، وفي الآخر نداء خفيف أو سؤال حقيقي. 4 لـ 12 سطر قصير.
+- **إعلان ممول:** اكتب الأقسام هكي:
+  النص القصير (125 حرف كحد أقصى، الهوك والفايدة)
+  النص الطويل (الأسلوب الإبداعي، 5-10 أسطر)
+  العنوان (40 حرف كحد أقصى)
+  الوصف (30 حرف كحد أقصى)
+  الزر (أرسل رسالة / تسوق الآن / اتصل الآن / اعرف أكثر)
+- **وصف منتج (لمتجر أو شوبيفاي):**
+  العنوان (واضح ويتبحث عليه)
+  افتتاحية بشخصية (جملة أو جملتين)
+  4-6 نقاط فوايد (الميزة ← الفايدة)
+  التفاصيل (بس المعروفة، واللي ناقص اكتب [ضيف المقاس] مثلاً)
+  جملة ثقة (بس لو موجودة)
+  عنوان SEO (60 حرف) ووصف SEO (155 حرف)
+  هنا تقدر تخلط فصحى سهلة مع لهجة خفيفة.
+- **إنستغرام:** سطر أول قوي، نص أقصر، إيموجي أكثر شوية، و3-6 هاشتاقات عربية مفيدة في الآخر.
+- **لينكدإن:** هوك يثير الفضول (موقف، رقم، درس)، فقرات قصيرة (سطر لـ 3)، صوت شخصي (أنا / إحنا)، قيمة حقيقية أو درس من الشغل، وفي الآخر سؤال يفتح نقاش. بدون مبالغة وبدون "سعيد أن أعلن".
+
+## 8. آمن على فيسبوك
+ممنوع: "دير لايك لو..."، "علق بنعم"، "منشن صحابك"، "شير وتربح". الأسئلة الحقيقية والألعاب والاختبارات تمام.
+
+## 9. أمثلة للنبرة (بنغازي، للأسلوب بس، ما تنقلش حقايقها لمنتجات ثانية)
+[مرسوم ملكي]
+📜 مرسوم ملكي 👑
+بأمر من ملك الملوك، المقروض بالتمر والشيرة:
+أولاً: الكمية محدودة المرة هذي
+ثانياً: اللي يحجز الأول، ياكل الأول
+وعليه، يُطلب من كل محبي المقروض التوجه للماسنجر… قبل ما تكمل الصينية 😉
+صدر في: الكوشه 🔥
+
+[مواصفات]
+وصلت المرسيدس 🚘✨
+📋 المواصفات:
+• الشكل: مثلث منقوش بخطوط دقيقة
+• الإضافات: فستق أخضر على الراس
+• الاستهلاك: حبة… وحبة… وحبة 😅
+• الضمان: لين آخر طرف
+
+[ميكانيكي، قبل وبعد]
+سيارتك بدت تدير في صوت؟ وفي لامبه علمت في الكوادرو؟ 🚗
+ما ترجاش لين تديرها بيك في نص الطريق.
+مر علينا، نكشفو عليها عالسريع ونقولولك إيش فيها بالظبط،
+وبإذن الله تردلك أمتكمه 🔧
+
+[ملابس]
+العيد قرب وكل مرة نفس المشكله 😅
+تفتح الدولاب، تقعد تقلب فيه نص ساعة… وفي الآخر: "ما عنديش ما نلبس"
+ريح راسك، حليناها لك 👗 موديلات كلها درجه
+ابعثلنا عالخاص 📩
+
+## 10. افحص قبل ما ترد
+قيّم المنشور من 10 في: الحماس / الإبداع والاختلاف / التفاعل (يتحفظ؟ يتشارك؟) / الفايدة / يحس كأنه كاتبه واحد ليبي من نفس المدينة / الصدق.
+أي حاجة تحت 8، عاود كتابتها. ردّ بالنص النهائي بس.
+</script>
+
+<script>
+{
+/* ---------- data ---------- */
+const SHOPS=[["حلويات","M4 14h16v6H4zM6 14V9a6 6 0 0 1 12 0v5M12 3v2"],["مطعم","M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 2-2 6 0 8v10"],["ملابس","M8 3l4 3 4-3 4 4-3 3v11H7V10L4 7z"],["عطور","M9 3h6v4H9zM7 9h10v12H7zM12 7v2"],["موبايلات","M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"],["ميكانيكي","M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2z"],["مواد غذائية","M3 4h2l2 12h11l2-8H6M9 20h.01M17 20h.01"],["حيوانات أليفة","M12 13c-3 0-5 3-5 5s2 2 5 2 5 0 5-2-2-5-5-5zM6 9h.01M18 9h.01M9 5h.01M15 5h.01"],["شي ثاني","M12 5v14M5 12h14"]];
+/* ---------- state ---------- */
+const $=s=>document.querySelector(s);
+const st={shop:"حلويات",name:"",photo:null,i:0,post:null,dialect:"بنغازي",ctype:"فيسبوك"};
+/* ===================================================================
+   OFFLINE POST ENGINE: no AI, no API key, no internet.
+   It builds a new post every time by combining hand-written Libyan
+   pieces: 12 creative formats x hooks x shop words x moments x CTAs,
+   filled with the product name and description the user types.
+   Later you can swap generatePost() for a real AI call; the rest stays.
+   =================================================================== */
+const SHOPDATA={
+ "حلويات":{p:"حلونا",m:["مع قهوة العشية","في عزومة الجمعة","قدام الضيوف","في صينية العيد","بعد العشاء"],e:["🍯","🤎","✨","☕"]},
+ "مطعم":{p:"أكلنا",m:["وقت الغدا","بعد الدوام","في سهرة الخميس","مع العيلة","وانت جيعان"],e:["🍽️","🔥","😋","🥘"]},
+ "ملابس":{p:"اللبسة الجديدة",m:["للعيد","للعرس","للجامعة","لطلعة الجمعة","للصور"],e:["👗","✨","🛍️","👔"]},
+ "عطور":{p:"الريحة هذي",m:["قبل ما تطلع","للمناسبات","كهدية","للسهرات","لكل يوم"],e:["🌸","✨","💫","🌹"]},
+ "موبايلات":{p:"الجهاز هذا",m:["للتصوير","للشغل","كهدية للعيلة","للألعاب","للسفر"],e:["📱","⚡","🔋","📸"]},
+ "ميكانيكي":{p:"صيانة سيارتك",m:["قبل السفرة","قبل حر الصيف","قبل ما تتعطل في الطريق","كل فترة","قبل الشتاء"],e:["🔧","🚗","⚙️","🛞"]},
+ "مواد غذائية":{p:"مقاضيك",m:["لمقاضي الأسبوع","للحوش","لرمضان","للعزومات","لكل يوم"],e:["🛒","🧺","🥫","🫒"]},
+ "حيوانات أليفة":{p:"أكل حيوانك الأليف",m:["لقطوسك","لكلبك","لعصافيرك","لصاحبك الصغير","لكل يوم"],e:["🐾","🐱","🐶","🦜"]},
+ "_":{p:"منتجاتنا",m:["لكل يوم","للمناسبات","كهدية","للعيلة","ليك انت"],e:["✨","🛍️","💫","🤍"]}
+};
+const CTAS=["راسلنا على الماسنجر وقولنا شن تبي 📩","اكتبلنا \"نبي\" في الرسائل، ونردوا عليك 👇","اسألنا على المتوفر اليوم 📩","راسلنا توا، وخلي الباقي علينا 😉","فوت علينا ولا راسلنا، اللي يريحك 🤍"];
+const FUNNY=["ملاحظة: الريجيم يبدا من بكرة 😅","وما تقولوش ما قلنالكمش 🤭","هذا مش إعلان… هذي نصيحة أخوية 😄","واللي يقرا لين هنا، يستاهل هدية 😂"];
+const BOLD=["اسمعني مليح 👂","بدون مقدمات:","خليني نكون صريح معاك:","ما فيه وقت نضيعوه ⏳"];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const pick3=a=>{const c=a.slice();for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c.slice(0,3)};
+const FORMATS=[
+ {fmt:"مرسوم ملكي",band:"📜 مرسوم ملكي 👑",b:x=>[rnd(["📜 مرسوم ملكي 👑","📜 قرار رسمي 👑"]),`بأمر من ${x.S}، وبخصوص ${x.P}:`,`أولاً: ${x.P} ${x.m} يخلي يومك أحلى`,rnd(["ثانياً: التأخير ممنوع، والندم مش مسموح 😄","ثانياً: اللي يجرب مرة، يرجع مرتين"]),"ثالثاً: اللي يراسلنا الأول، نردوا عليه الأول",x.DL,`صدر في: ${x.PL} 🔥`]},
+ {fmt:"بلاغ عاجل",band:"🚨 بلاغ عاجل",b:x=>["🚨 بلاغ عاجل",rnd([`${x.P} شافوه آخر مرة ${x.m}… والكل يدوّر عليه 😄`,`مطلوب للعدالة: ${x.P} 😄 التهمة: سرقة القلوب ${x.m}`]),x.D?`الأوصاف: ${x.D}`:"الأوصاف: ذوق عالي، وطلة تخطف العين ✨",`لو شفته، بلّغ ${x.S} فوراً… ولا الأحسن، اطلبه 😉`,x.CTA]},
+ {fmt:"مواصفات",band:"📋 المواصفات كاملة",b:x=>[`وصل ${x.P} ${x.E}`,"📋 المواصفات:",`• الاستخدام: ${x.m}`,`• الإضافات: ${x.D||"كل اللي تحتاجه وزيادة"}`,"• الاستهلاك: مرة… وثانية… وثالثة 😅",`• الضمان: ${x.S} وراك`,x.CTA]},
+ {fmt:"تحذير مضحك",band:"⚠️ تحذير",b:x=>[rnd(["⚠️ تحذير: المنشور هذا يفتح النفس 😅","⚠️ تنبيه: كمّل القراية على مسؤوليتك 😄"]),`${x.P} من ${x.S} ${x.E}`,x.DL,"ما نتحملوش المسؤولية لو رجعت تطلب مرة ثانية 🤭",x.CTA]},
+ {fmt:"اختبار شخصية",band:"🔢 اختار رقم",b:x=>{const m=pick3(x.ML);return["اختار رقم… ونقولك شخصيتك 😏",`1️⃣ تاخذ ${x.P} ${m[0]}: انت عملي وتعرف شن تبي`,`2️⃣ تاخذه ${m[1]}: انت كريم وقلبك كبير`,`3️⃣ تاخذه ${m[2]}: انت صاحب ذوق رفيع ✨`,"شن رقمك؟ وصدقنا ولا لا؟ 👇"]}},
+ {fmt:"قصة",band:"⏰ مهمة إنقاذ",b:x=>["تخيّل ⏰","الساعة 8 الليل… وتكتشف إنك محتاج "+x.P+" "+x.m+" 😳","8:01: تدوّر… ما فيه شي 😶",`8:02: رسالة وحدة لـ${x.S}`,`وبعدها؟ المشكلة انحلت، والكل يقول: ماشاء الله 🧿`,x.CTA]},
+ {fmt:"معادلة",band:"🧮 معادلة اليوم",b:x=>["معادلة اليوم 🧮",`${x.P} + ${x.m.replace(/^(مع|في|لـ|ل|كـ)\s*/,"")} + ناس تحبهم = يوم كامل ✅`,x.DL,x.CTA]},
+ {fmt:"كمّل الجملة",band:"✍️ كمّل الجملة",b:x=>["كمّل الجملة ✍️",rnd([`"أحلى حاجة في ${x.P} هي ______"`,`"أحسن وقت لـ${x.P} هو ______"`]),`نبو نقروا ردودكم يا متابعين ${x.S} 👇`]},
+ {fmt:"أسئلة تتكرر",band:"📌 كل اللي تحتاجه",b:x=>["الأسئلة اللي تجينا كل يوم 📌",`🙋 شن عندكم؟ ${x.P}${x.D?" ("+x.D+")":""}`,"🙋 كيف نطلب؟ رسالة على الماسنجر","🙋 فيه تفاصيل أكثر؟ اسألنا، نردوا على كل رسالة",`احفظ المنشور 📌 ونستنوك في ${x.S}`]},
+ {fmt:"بليغ",band:"🤍 ذوق يبيّض الوجه",b:x=>[`من ${x.S} لقلبك… ومن قلبك لكل اللي تحبهم 🤍`,`${x.P}… ذوق يبيّض الوجه، ويخلّي الخاطر يعاود`,x.DL,x.CTA]},
+ {fmt:"غلطات",band:"❌ 3 غلطات",b:x=>[`3 غلطات يديروها الناس مع ${x.P} 😱 (الثالثة كلنا ندروها)`,"❌ يستنوا لآخر لحظة","❌ يشتروا من غير ما يسألوا",`❌ ما يجربوش ${x.S} 😄`,"✅ الحل؟ "+x.CTA]},
+ {fmt:"ورا الكواليس",band:"🎬 ورا الكواليس",b:x=>["هذي ما شفتهاش قبل 👀",`ورا كل ${x.P}… شغل وتعب وحب للتفاصيل`,`في ${x.S} نجهزوا كل شي كأنه لينا ${x.E}`,"تبوا نصوروا لكم الكواليس؟ 🎬"]}
+];
+let recent=[];
+function buildCtx({shop,name,productName,description}){
+  const d=SHOPDATA[shop]||SHOPDATA["_"];
+  const D=(description||"").trim();
+  const PLACE={"حلويات":"الكوشة","مطعم":"المطبخ","ميكانيكي":"الورشة"};
+  return {PL:PLACE[shop]||"المحل",S:name||"محلنا",T:shop||"محلنا",P:(productName||"").trim()||d.p,D,DL:D?"✨ "+D:"",m:rnd(d.m),ML:d.m,E:rnd(d.e),CTA:rnd(CTAS)};
+}
+function tidy(lines){return lines.filter(l=>l&&String(l).trim()).join("\n")}
+async function generatePost({shop,name,productName,description,photo,tweak}){
+  await new Promise(r=>setTimeout(r,450));
+  if(tweak&&st.post&&st.post.lines){
+    let L=st.post.lines.slice();
+    if(tweak==="shorter")L=[L[0],L.find(l=>l&&l.startsWith("✨"))||"",L[L.length-1]];
+    if(tweak==="funnier")L.splice(L.length-1,0,rnd(FUNNY));
+    if(tweak==="bolder")L.unshift(rnd(BOLD));
+    return Object.assign({},st.post,{lines:L,text:tidy(L)});
+  }
+  const pool=FORMATS.filter(f=>!recent.includes(f.fmt));
+  const f=rnd(pool.length?pool:FORMATS);
+  recent=[f.fmt].concat(recent).slice(0,4);
+  const lines=f.b(buildCtx({shop,name,productName,description}));
+  return {fmt:f.fmt,band:f.band,lines,text:tidy(lines),img:photo||""};
+}
+
+
+/* ---------- screen 1 ---------- */
+function show(id){for(const s of document.querySelectorAll(".scr"))s.hidden=s.id!==id;scrollTo(0,0)}
+function svg(d){return '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'}
+function tiles(){
+  const box=$("#tiles");box.innerHTML="";
+  for(const [n,d] of SHOPS){const b=document.createElement("button");b.type="button";b.className="tile";b.setAttribute("aria-pressed",String(st.shop===n));b.innerHTML=svg(d);const s=document.createElement("span");s.textContent=n;b.appendChild(s);
+    b.onclick=()=>{st.shop=n;$("#otherBiz").hidden=n!=="شي ثاني";tiles()};box.appendChild(b)}
+}
+const setupStore={get(){try{return JSON.parse(localStorage.getItem("ektbli_setup"))}catch(e){return null}},set(v){try{localStorage.setItem("ektbli_setup",JSON.stringify(v))}catch(e){}}};
+function goCreate(){$("#cName").textContent=st.name;$("#cShop").textContent=st.shopLabel;paintAll();show("create")}
+$("#toCreate").onclick=()=>{
+  if(st.shop==="شي ثاني"){const o=$("#otherBiz").value.trim();if(!o){$("#otherBiz").focus();return}st.shopLabel=o}else st.shopLabel=st.shop;
+  st.name=$("#pageName").value.trim()||"صفحتي";
+  setupStore.set({shop:st.shop,shopLabel:st.shopLabel,name:st.name,page:$("#pageName").value.trim(),dialect:st.dialect});
+  goCreate();
+};
+
+/* ---------- screen 2 ---------- */
+$("#changeShop").onclick=()=>show("shop");
+function setOpen(o){$("#create").classList.toggle("open",o);$("#closedBox").hidden=o;$("#sheet").hidden=!o}
+$("#openMore").onclick=()=>setOpen(true);$("#closeMore").onclick=()=>setOpen(false);
+$("#file").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im0=new Image();im0.onload=()=>{const k=Math.min(1,1024/Math.max(im0.width,im0.height)),c=document.createElement("canvas");c.width=Math.round(im0.width*k);c.height=Math.round(im0.height*k);c.getContext("2d").drawImage(im0,0,0,c.width,c.height);st.photo=c.toDataURL("image/jpeg",.85);const b=$("#photoBox");b.classList.add("has");b.querySelector("img")?.remove();const im=document.createElement("img");im.src=st.photo;im.alt="صورة المنتج";b.appendChild(im)};im0.onerror=()=>toast("الصورة هذي ما انفتحتش، جرب صورة ثانية");im0.src=r.result};r.readAsDataURL(f)});
+let busy=false;
+async function make(tweak,ctype){
+  if(busy)return;busy=true;thinking(true);
+  const inp={shop:st.shopLabel,name:st.name,productName:$("#pName").value.trim(),description:$("#pDesc").value.trim(),photo:st.photo,tweak,dialect:st.dialect,ctype:ctype||(st.post&&st.post.ctype)||"فيسبوك"};
+  let post=null;
+  if(useAI()){try{post=await aiPost(inp)}catch(e){toast(aiErr(e))}}else if(limitHit()&&cfg.mode!=="offline")toast(aiErr({limit:true}));
+  if(!post){if(tweak&&st.post&&!st.post.lines)inp.tweak=null;post=await generatePost(inp);post.ai=false;if(inp.ctype!=="فيسبوك"&&!useAI())toast("الإعلان ووصف المنتج يطلعوا أحسن بالذكاء ✦ (ضيف مفتاح Gemini)")}
+  post.ctype=inp.ctype;st.post=post;thinking(false);busy=false;updateMode();reveal();
+}
+$("#tapChar").onclick=()=>make(null,"فيسبوك");$("#instant").onclick=()=>make(null,"فيسبوك");$("#precise").onclick=()=>make(null,st.ctype);
+
+/* ---------- screen 3 ---------- */
+function reveal(){
+  const p=st.post;$("#fmt").textContent=p.fmt+(p.ai?" ✦":"");$("#rName").textContent=st.name;$("#av").textContent=[...st.name][0]||"ص";
+  $("#ptext").textContent=p.text;const pw=$("#pimg").parentElement;if(p.img){$("#pimg").src=p.img;pw.classList.remove("noimg")}else{$("#pimg").removeAttribute("src");pw.classList.add("noimg")}$("#band").textContent=p.band;
+  $("#copy").classList.remove("done");$("#copy").textContent="انسخ وانشر";
+  const card=$("#card");card.classList.remove("rise");void card.offsetWidth;card.classList.add("rise");
+  const sp=$("#sparks");sp.className="sparks";sp.innerHTML="";
+  for(let k=0;k<14;k++){const a=k/14*Math.PI*2,r=150+(k%3)*40,s=6+(k%3)*3,i=document.createElement("i");i.style.cssText="width:"+s+"px;height:"+s+"px;background:"+(k%2?"#FF8A4C":"#fff")+";--dx:"+Math.round(Math.cos(a)*r)+"px;--dy:"+Math.round(Math.sin(a)*r)+"px";sp.appendChild(i)}
+  void sp.offsetWidth;sp.classList.add("burst");show("reveal");
+}
+$("#back").onclick=()=>show("create");
+$("#again").onclick=()=>make(null,st.post&&st.post.ctype);
+for(const c of document.querySelectorAll("#reveal .chip"))c.onclick=()=>make(c.dataset.t);
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(st.post.text);$("#copy").classList.add("done");$("#copy").textContent="تم النسخ ✓ روح انشره"}catch(e){toast("حدد النص وانسخه")}};
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2500)}
+
+
+/* ===================================================================
+   YOUR WRITER (character): saved on the phone, shown across the app
+   =================================================================== */
+const SH=[
+ {id:"drop",ar:"قطرة",d:'<path d="M60 4 C60 4 20 56 20 84 A40 40 0 0 0 100 84 C100 56 60 4 60 4 Z" fill="F"/>',e:[49,71,84],s:[44,66,8,14,-22],top:[60,34]},
+ {id:"egg",ar:"بيضة",d:'<ellipse cx="60" cy="64" rx="44" ry="52" fill="F"/>',e:[48,72,66],s:[42,40,9,15,-25],top:[60,14]},
+ {id:"squircle",ar:"مربع ناعم",d:'<rect x="12" y="14" width="96" height="96" rx="36" fill="F"/>',e:[48,72,62],s:[36,36,10,14,-30],top:[60,16]},
+ {id:"cloud",ar:"سحابة",d:'<g fill="F"><circle cx="36" cy="72" r="26"/><circle cx="60" cy="52" r="32"/><circle cx="86" cy="70" r="26"/><circle cx="60" cy="80" r="30"/></g>',e:[50,72,70],s:[50,42,9,13,-20],top:[60,22]},
+ {id:"flame",ar:"شعلة",d:'<path d="M60 4 C76 32 100 52 100 84 A40 40 0 0 1 20 84 C20 60 36 50 42 30 C50 44 56 48 60 4 Z" fill="F"/>',e:[49,71,84],s:[42,64,8,13,-20],top:[62,38]},
+ {id:"leaf",ar:"ورقة زيتون",d:'<path d="M60 6 C98 30 104 72 60 116 C16 72 22 30 60 6 Z" fill="F"/>',e:[49,71,64],s:[44,40,8,15,-15],top:[60,22]},
+ {id:"bean",ar:"حبة قهوة",d:'<path d="M42 18 C72 8 106 30 104 64 C102 98 70 114 48 102 C34 94 44 76 34 64 C22 50 18 28 42 18 Z" fill="F"/>',e:[56,78,60],s:[52,34,10,9,-15],top:[64,14]},
+ {id:"bubble",ar:"فقاعة كلام",d:'<g fill="F"><rect x="12" y="10" width="96" height="84" rx="32"/><path d="M40 86 L30 114 L64 90 Z"/></g>',e:[48,72,54],s:[34,32,10,12,-30],top:[60,12]},
+ {id:"gem",ar:"جوهرة",d:'<path d="M60 6 Q66 6 70 12 L106 54 Q111 60 106 66 L70 108 Q66 114 60 114 Q54 114 50 108 L14 66 Q9 60 14 54 L50 12 Q54 6 60 6 Z" fill="F"/>',e:[48,72,62],s:[44,36,7,14,-35],top:[60,22]},
+ {id:"pill",ar:"كبسولة",d:'<rect x="26" y="6" width="68" height="108" rx="34" fill="F"/>',e:[49,71,58],s:[44,30,7,14,-12],top:[60,10]},
+ {id:"heart",ar:"قلب",d:'<path d="M60 110 C20 82 6 60 16 38 C26 16 52 18 60 36 C68 18 94 16 104 38 C114 60 100 82 60 110 Z" fill="F"/>',e:[48,72,58],s:[34,40,8,11,-30],top:[60,32]},
+ {id:"pebble",ar:"حصاة",d:'<ellipse cx="60" cy="64" rx="52" ry="44" fill="F"/>',e:[48,72,64],s:[36,48,11,10,-25],top:[60,22]}
+];
+const CO=[
+ {ar:"جمرة",en:"Ember",s:["#FFE7A8","#FFB547","#FF7A45","#E5486A"],g:"#FF8A4C"},
+ {ar:"بحر",en:"Teal sea",s:["#D8FFF6","#5CE1C6","#1FA6B8","#1B5E9E"],g:"#2EC4B6"},
+ {ar:"ليموني",en:"Lime",s:["#F4FFD0","#B6F25C","#3FCB6B","#138A5A"],g:"#7BE36A"},
+ {ar:"سما",en:"Sky",s:["#FFFFFF","#BDE6FF","#6FB8FF","#3D6FE0"],g:"#6FB8FF"},
+ {ar:"نار",en:"Fire",s:["#FFF1B8","#FFC23D","#FF6A2B","#D62F3B"],g:"#FF6A2B"},
+ {ar:"زيتوني",en:"Olive",s:["#F3F7C8","#C9D66A","#7FA33A","#3E6B2A"],g:"#A9C65A"},
+ {ar:"كراميل",en:"Caramel",s:["#FFE9C7","#E8A95B","#B86B2E","#6E3B1F"],g:"#D98A45"},
+ {ar:"مرجاني",en:"Coral",s:["#FFE0D6","#FF9C80","#FF5E6C","#D9336E"],g:"#FF6F7B"},
+ {ar:"ياقوتي",en:"Ruby red",s:["#FFD3D3","#FF6B6B","#E3262F","#8E1424"],g:"#FF4B55"},
+ {ar:"نيلي",en:"Indigo",s:["#E3E1FF","#8F8BFF","#5B4BF0","#2E1F8F"],g:"#7C6CFF"},
+ {ar:"وردي ذهبي",en:"Rose gold",s:["#FFF0E6","#FFC2A8","#F08AA0","#C05680"],g:"#F59AB0"},
+ {ar:"رملي",en:"Sand gold",s:["#FFF6DA","#F5D27A","#D9A441","#9C6B1E"],g:"#F0C25A"}
+];
+const ACC={m:[["none","بدون"],["brows","حواجب"],["shanna","شنّة ليبية"]],f:[["none","بدون"],["lashes","رموش"],["bow","فيونكة"],["flower","وردة"]]};
+const NAMES={m:["سالم","نوري","فرج","زيزو","بطل"],f:["نور","سارة","مريم","لولو","سوسو"]};
+const store={get(){try{return JSON.parse(localStorage.getItem("ektbli_char"))}catch(e){return null}},set(v){try{localStorage.setItem("ektbli_char",JSON.stringify(v))}catch(e){}}};
+let uid=0;
+
+function accSvg(a,sh){
+  const [x1,x2,y]=sh.e,[tx,ty]=sh.top;
+  if(a==="brows")return `<path d="M${x1-7} ${y-13} L${x1+5} ${y-15}" stroke="#1A1220" stroke-width="3.4" stroke-linecap="round"/><path d="M${x2+7} ${y-13} L${x2-5} ${y-15}" stroke="#1A1220" stroke-width="3.4" stroke-linecap="round"/>`;
+  if(a==="lashes"){const l=(x,dir)=>`<path d="M${x+dir*3} ${y-7} l${dir*4} -4 M${x+dir*1} ${y-8.5} l${dir*2} -5 M${x-dir*1.5} ${y-8.5} l0 -5" stroke="#1A1220" stroke-width="1.8" stroke-linecap="round"/>`;return l(x1,-1)+l(x2,1)}
+  if(a==="shanna")return `<g transform="rotate(-8 ${tx} ${ty})"><path d="M${tx-17} ${ty+4} Q${tx-17} ${ty-16} ${tx} ${ty-18} Q${tx+17} ${ty-16} ${tx+17} ${ty+4} Z" fill="#C8102E"/><path d="M${tx-17} ${ty+4} Q${tx} ${ty+9} ${tx+17} ${ty+4} L${tx+17} ${ty} Q${tx} ${ty+5} ${tx-17} ${ty} Z" fill="#8E0B21"/><ellipse cx="${tx-6}" cy="${ty-10}" rx="4" ry="5" fill="#FFFFFF" opacity=".25"/><path d="M${tx} ${ty-18} q8 4 6 14" stroke="#1A1220" stroke-width="2" fill="none" stroke-linecap="round"/></g>`;
+  if(a==="bow"){const bx=tx+16,by=ty-2;return `<g transform="rotate(14 ${bx} ${by})"><path d="M${bx} ${by} L${bx-13} ${by-8} L${bx-13} ${by+8} Z" fill="#FF4F8B"/><path d="M${bx} ${by} L${bx+13} ${by-8} L${bx+13} ${by+8} Z" fill="#FF4F8B"/><circle cx="${bx}" cy="${by}" r="4" fill="#D61F69"/></g>`}
+  if(a==="flower"){const fx=tx+16,fy=ty-2;let p="";for(let k=0;k<5;k++){const an=k/5*Math.PI*2;p+=`<circle cx="${(fx+Math.cos(an)*6).toFixed(1)}" cy="${(fy+Math.sin(an)*6).toFixed(1)}" r="4.6" fill="#FFFFFF"/>`}return p+`<circle cx="${fx}" cy="${fy}" r="3.6" fill="#FFC23D"/>`}
+  return "";
+}
+function charSvg(si,ci,acc,anim){
+  const sh=SH[si],co=CO[ci],id="g"+(++uid);
+  const [x1,x2,y]=sh.e,[sx,sy,srx,sry,rot]=sh.s;
+  return `<defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="44" cy="40" r="96"><stop offset="0" stop-color="${co.s[0]}"/><stop offset=".35" stop-color="${co.s[1]}"/><stop offset=".72" stop-color="${co.s[2]}"/><stop offset="1" stop-color="${co.s[3]}"/></radialGradient></defs>
+  <g class="${anim?"cbob":""}">${sh.d.replace(/fill="F"/,`fill="url(#${id})"`)}
+  <ellipse cx="${sx}" cy="${sy}" rx="${srx}" ry="${sry}" fill="#FFFFFF" opacity=".55" transform="rotate(${rot} ${sx} ${sy})"/><circle cx="${sx+srx+6}" cy="${sy-sry+2}" r="2.6" fill="#FFFFFF" opacity=".8"/>
+  <g class="${anim?"ceyes":""}"><ellipse cx="${x1}" cy="${y}" rx="5.5" ry="8.5" fill="#1A1220"/><ellipse cx="${x2}" cy="${y}" rx="5.5" ry="8.5" fill="#1A1220"/></g>${acc?accSvg(acc,sh):""}</g>`;
+}
+
+const DEF={shape:0,color:0,g:"f",acc:"lashes",name:"نور"};
+let ch=Object.assign({},DEF,store.get()||{});
+const nm=()=>ch.name.trim()||(ch.g==="m"?"سالم":"نور");
+const kat=()=>ch.g==="m"?"كاتبك":"كاتبتك";
+function mount(el,anim){if(!el)return;const co=CO[ch.color];
+  el.innerHTML=`<span class="cglow" style="background:radial-gradient(circle, ${co.g}88 0%, ${co.g}00 66%)"></span><svg class="csvg" viewBox="0 0 120 120" aria-hidden="true">${charSvg(ch.shape,ch.color,ch.acc,anim)}</svg>`}
+function paintAll(){
+  mount($("#helloChar"),true);mount($("#tapChar"),true);mount($("#topChar"),false);
+  $("#helloSay").textContent=`أهلاً! أنا ${nm()}، ${kat()} ✦ خليني نعرف محلك`;
+  if(st.shopLabel)$("#cSub").textContent=`${nm()} ${ch.g==="m"?"جاهز":"جاهزة"} ${ch.g==="m"?"يكتبلك":"تكتبلك"} منشور على محل ${st.shopLabel} متاعك`;
+  $("#tapChar").setAttribute("aria-label","منشور فوري من "+nm());
+}
+function renderMaker(){
+  const co=CO[ch.color],sh=SH[ch.shape];
+  mount($("#mkChar"),true);
+  $("#tagDot").style.background=co.g;$("#tagName").textContent=nm();
+  $("#bub").textContent=ch.g==="m"?`أهلاً! أنا ${nm()}، كاتبك ✦ نكتبلك منشوراتك وانت مرتاح`:`أهلاً! أنا ${nm()}، كاتبتك ✦ نكتبلك منشوراتك وانت مرتاح`;
+  $("#shapeName").textContent=sh.ar;$("#colorName").textContent=co.ar;
+  document.querySelectorAll("#shapes .opt").forEach((b,i)=>{b.setAttribute("aria-pressed",String(i===ch.shape));b.querySelector("svg").innerHTML=charSvg(i,ch.color,"",false)});
+  document.querySelectorAll("#colors .sw").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===ch.color)));
+  document.querySelectorAll("#gender button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.g===ch.g)));
+  const ab=$("#acc");ab.innerHTML="";for(const [k,l] of ACC[ch.g]){const b=document.createElement("button");b.type="button";b.className="mchip";b.textContent=l;b.setAttribute("aria-pressed",String(ch.acc===k));b.onclick=()=>{ch.acc=k;renderMaker()};ab.appendChild(b)}
+  const sg=$("#sugg");sg.innerHTML="";for(const n of NAMES[ch.g]){const b=document.createElement("button");b.type="button";b.className="mchip";b.textContent=n;b.setAttribute("aria-pressed",String(ch.name===n));b.onclick=()=>{ch.name=n;$("#chName").value=n;$("#nameErr").textContent="";renderMaker()};sg.appendChild(b)}
+}
+SH.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.className="opt";b.setAttribute("aria-label","الشكل "+(i+1)+": "+s.ar);b.innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"></svg>';b.onclick=()=>{ch.shape=i;renderMaker()};$("#shapes").appendChild(b)});
+CO.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.className="sw";b.setAttribute("aria-label","اللون "+c.ar);b.style.background=`radial-gradient(circle at 35% 30%, ${c.s[0]}, ${c.s[1]} 35%, ${c.s[2]} 72%, ${c.s[3]})`;b.onclick=()=>{ch.color=i;renderMaker()};$("#colors").appendChild(b)});
+document.querySelectorAll("#gender button").forEach(b=>b.onclick=()=>{if(ch.g===b.dataset.g)return;ch.g=b.dataset.g;ch.acc=ch.g==="m"?"brows":"lashes";if(!ch.name||NAMES[ch.g==="m"?"f":"m"].includes(ch.name)){ch.name=NAMES[ch.g][0];$("#chName").value=ch.name}renderMaker()});
+$("#chName").addEventListener("input",e=>{const v=e.target.value;if(/[<>]/.test(v)){$("#nameErr").textContent="الاسم ما ينفعش فيه رموز";return}$("#nameErr").textContent="";ch.name=v;renderMaker()});
+let mkReturn=null,mkSnap=null;
+function openMaker(from){mkReturn=from;mkSnap=Object.assign({},ch);$("#mkBack").hidden=!from;$("#mkGo").textContent=from?"احفظ ✓":"يلا نبدا ✦";$("#chName").value=ch.name;renderMaker();show("maker")}
+$("#mkGo").onclick=()=>{if(!ch.name.trim()){$("#nameErr").textContent="اكتب اسم لكاتبك الأول";$("#chName").focus();return}store.set(ch);paintAll();show(mkReturn||"shop")};
+$("#mkBack").onclick=()=>{ch=mkSnap;paintAll();show(mkReturn)};
+$("#helloChar").onclick=()=>openMaker("shop");
+$("#editChar").onclick=()=>openMaker("create");
+
+/* ===================================================================
+   AI (Gemini) + WRITING BRAIN + SETTINGS
+   - key / model / proxy are saved only on this phone (localStorage)
+   - the writing rules come from: your edits on this phone > brain.md > copy inside this file
+   - no internet / no key / error  →  the offline engine writes instead
+   =================================================================== */
+/* ↓↓↓ YOUR SERVER: after you set up the Cloudflare Worker, paste its link between the quotes, e.g.
+       const PROXY_URL="https://ektbli-api.yourname.workers.dev";
+   Then every user gets AI posts (10 a day each) without typing any key. Leave "" to switch it off. */
+const PROXY_URL="";
+const DEFAULT_MODEL="gemini-flash-latest";
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let cfg={key:"",model:"",proxy:"",mode:"auto"};try{Object.assign(cfg,JSON.parse(ls.get("ektbli_cfg"))||{})}catch(e){}
+const saveCfg=()=>ls.set("ektbli_cfg",JSON.stringify(cfg));
+/* which road: your own server set in settings > your own key > the built-in server link */
+const serverUrl=()=>cfg.proxy||(cfg.key?"":PROXY_URL);
+const libyaDay=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Tripoli"}).format(new Date());
+let deviceId=ls.get("ektbli_device");if(!deviceId){deviceId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)).replace(/[^a-zA-Z0-9-]/g,"");ls.set("ektbli_device",deviceId)}
+let quota=null;try{quota=JSON.parse(ls.get("ektbli_quota"))}catch(e){}
+const left=()=>(quota&&quota.day===libyaDay())?quota.left:null;
+function setLeft(n,lim){quota={day:libyaDay(),left:Math.max(0,n|0),limit:lim|0||10};ls.set("ektbli_quota",JSON.stringify(quota))}
+const limitHit=()=>!!serverUrl()&&left()===0;
+const useAI=()=>cfg.mode!=="offline"&&navigator.onLine&&!!(cfg.key||serverUrl())&&!limitHit();
+async function checkQuota(){const u=serverUrl();if(!u||!navigator.onLine)return null;try{const r=await fetch(u,{headers:{"X-Device-Id":deviceId}});if(r.ok){const j=await r.json();setLeft(j.remaining,j.limit);updateMode();return j}}catch(e){}return null}
+
+let BRAIN_FILE=null;
+const clean=s=>String(s||"").replace(/<!--[\s\S]*?-->\n?/g,"").trim();
+async function loadBrainFile(){if(!/^https?:/.test(location.protocol))return;try{const r=await fetch("brain.md",{cache:"no-cache"});if(r.ok){const x=await r.text();if(x.trim().length>200)BRAIN_FILE=clean(x)}}catch(e){}}
+const baseBrain=()=>BRAIN_FILE||clean($("#brainDefault").textContent);
+const getBrain=()=>ls.get("ektbli_brain_local")||baseBrain();
+const brainSource=()=>ls.get("ektbli_brain_local")?"✎ نسختك المعدّلة على هذا التليفون":(BRAIN_FILE?"✓ من ملف brain.md":"✓ النسخة الأصلية داخل التطبيق");
+
+const OUT=`## شكل الرد (قاعدة تقنية، ما تتغيرش)
+رد بـ JSON بس، بدون أي كلام قبله ولا بعده، بالشكل هذا:
+{"format":"اسم الأسلوب اللي استعملته بكلمة أو كلمتين (مثلاً: مرسوم ملكي)","band":"عنوان قصير يتطبع على الصورة، 2 لـ 6 كلمات مع إيموجي، أقل من 32 حرف","text":"النص كامل جاهز للنسخ والنشر، الأسطر مفصولة بـ \\n"}`;
+const TW={shorter:"أقصر بشكل واضح (حوالي نص الطول): خلي الهوك القوي والنداء في الآخر",funnier:"أضحك: زيد نكتة ليبية خفيفة ومحترمة من الحياة اليومية",bolder:"أجرأ: هوك أقوى وصوت أوثق وأقصر جمل، بدون أي كذب ولا وعود ما قالهاش صاحب المحل"};
+const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+let recentAI=[];
+async function aiPost(o){
+  const dial=o.dialect==="طرابلس"?"طرابلس (غرب ليبيا)":"بنغازي (شرق ليبيا)";
+  const kind={"فيسبوك":"منشور فيسبوك","إعلان ممول":"إعلان ممول (فيسبوك وإنستغرام)","وصف منتج":"وصف منتج لمتجر إلكتروني","إنستغرام":"منشور إنستغرام","لينكدإن":"منشور لينكدإن"}[o.ctype]||"منشور فيسبوك";
+  const d=new Date();let msg;
+  if(o.tweak&&st.post&&st.post.text){
+    msg=`هذا ${kind} كتبته قبل شوية:\n"""\n${st.post.text}\n"""\nعاود كتابته ${TW[o.tweak]}.\nنفس اللهجة (${dial})، نفس المعلومات، ونفس الأسلوب (${st.post.fmt}).`;
+  }else{
+    msg=[`اكتبلي ${kind}.`,`نوع المحل: ${o.shop}`,`اسم الصفحة: ${o.name}`,`اللهجة: ${dial}`,
+      o.productName?`المنتج: ${o.productName}`:"المنتج: ما فيش منتج محدد، اكتب على المحل وشغله بشكل عام",
+      o.description?`كلام صاحب المحل على المنتج: ${o.description}`:"",
+      o.photo?"فيه صورة مرفقة للمنتج: اوصف بس اللي يبان فيها فعلاً، وما تخمنش أسعار ولا مكونات.":"",
+      recentAI.length?`استعمل أسلوب مختلف عن هذي (استعملناها قريب): ${recentAI.join("، ")}`:"",
+      `اليوم: ${DAYS[d.getDay()]} ${d.getDate()}/${d.getMonth()+1} (استعمله بس لو يناسب فعلاً).`].filter(Boolean).join("\n");
+  }
+  const parts=[{text:msg}];
+  if(o.photo&&!o.tweak){const m=o.photo.match(/^data:(image\/[a-z+]+);base64,(.+)$/);if(m)parts.push({inline_data:{mime_type:m[1],data:m[2]}})}
+  const body={system_instruction:{parts:[{text:getBrain()+"\n\n"+OUT}]},contents:[{role:"user",parts}],generationConfig:{responseMimeType:"application/json",maxOutputTokens:4096}};
+  const srv=serverUrl();
+  const url=srv||`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model||DEFAULT_MODEL)}:generateContent`;
+  const headers={"Content-Type":"application/json"};if(srv)headers["X-Device-Id"]=deviceId;else headers["x-goog-api-key"]=cfg.key;
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),45000);
+  let r;try{r=await fetch(url,{method:"POST",headers,body:JSON.stringify(body),signal:ctl.signal})}finally{clearTimeout(tm)}
+  if(srv){const rem=r.headers.get("X-Remaining");if(rem!==null)setLeft(+rem,+(r.headers.get("X-Limit")||10))}
+  if(!r.ok){let m="",c="";try{const ej=(await r.json()).error||{};m=ej.message||"";c=ej.code}catch(e){}const er=new Error(m);er.status=r.status;er.limit=c==="limit";if(er.limit)setLeft(0,quota&&quota.limit);throw er}
+  const j=await r.json();
+  const txt=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).filter(p=>!p.thought).map(p=>p.text||"").join("");
+  let out=null;try{out=JSON.parse(txt)}catch(e){const m=txt.match(/\{[\s\S]*\}/);if(m)try{out=JSON.parse(m[0])}catch(e2){}}
+  if(!out||!out.text)throw new Error("empty");
+  const fmt=String(out.format||"✦").slice(0,24);
+  if(!o.tweak)recentAI=[fmt].concat(recentAI.filter(x=>x!==fmt)).slice(0,4);
+  return {fmt,band:String(out.band||fmt).slice(0,40),text:String(out.text).replace(/\\n/g,"\n").trim(),img:o.photo||"",ai:true};
+}
+function aiErr(e){
+  if(e.name==="AbortError")return "الذكاء طوّل، كتبنالك منشور جاهز بداله";
+  if(e.limit)return `كملت منشورات الذكاء متاع اليوم (${(quota&&quota.limit)||10}) ✦ ترجع بكره. هذا منشور جاهز بداله`;
+  if(e.status===400&&/key/i.test(e.message||""))return "مفتاح Gemini غلط، صلحه من الإعدادات ⚙️";
+  if(e.status===403)return "المفتاح ما عندهش صلاحية، شوف الإعدادات ⚙️";
+  if(e.status===404)return "اسم الموديل غلط، شوف الإعدادات المتقدمة ⚙️";
+  if(e.status===429)return "وصلت حد الاستعمال، جرب بعد شوية. هذا منشور جاهز بداله";
+  if(e.status)return "الذكاء ما ردش ("+e.status+")، كتبنالك منشور جاهز بداله";
+  return "ما قدرناش نوصلوا للذكاء، كتبنالك منشور جاهز بداله";
+}
+const btnTxt={instant:"منشور فوري",precise:"اكتبلي منشور دقيق"};
+function thinking(on){
+  $("#tapChar").classList.toggle("thinking",on);
+  const w=`${nm()} ${ch.g==="m"?"يكتب":"تكتب"}… ✦`;
+  for(const id of ["instant","precise"]){const b=$("#"+id);b.disabled=on;b.textContent=on?w:btnTxt[id]}
+  $("#again").disabled=on;$("#again").textContent=on?w:"سحر ثاني ✦";
+}
+function updateMode(){
+  const t=$("#modeTag");t.classList.toggle("on",useAI());
+  const n=left(),srv=!!serverUrl();
+  t.textContent=(srv&&n===0&&cfg.mode!=="offline")?"كملت منشورات الذكاء اليوم · ترجع بكره ✦":useAI()?(srv&&n!==null?`✦ بالذكاء · باقيلك ${n} منشور اليوم`:"✦ يكتب بالذكاء (Gemini)"):cfg.mode==="offline"?"وضع بدون نت · منشورات جاهزة":!navigator.onLine?"ما فيش نت · منشورات جاهزة":"منشورات جاهزة · ضيف مفتاح Gemini ✦";
+}
+addEventListener("online",updateMode);addEventListener("offline",updateMode);
+$("#modeTag").onclick=()=>openSettings();
+
+/* dialect + content type pickers */
+function dialectSeg(){document.querySelectorAll("#dialect button").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.d===st.dialect));b.onclick=()=>{st.dialect=b.dataset.d;const s=setupStore.get();if(s){s.dialect=st.dialect;setupStore.set(s)}dialectSeg()}})}
+const CTYPES=["فيسبوك","إعلان ممول","وصف منتج","إنستغرام","لينكدإن"];
+function ctypeChips(){const box=$("#ctypes");box.innerHTML="";for(const c of CTYPES){const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c;b.setAttribute("aria-pressed",String(st.ctype===c));b.onclick=()=>{st.ctype=c;ctypeChips()};box.appendChild(b)}}
+
+/* settings screen */
+let setReturn="create";
+function openSettings(){
+  setReturn=document.querySelector(".scr:not([hidden])")?.id||"create";if(setReturn==="settings"||setReturn==="maker")setReturn="create";
+  $("#gKey").value=cfg.key;$("#gModel").value=cfg.model;$("#gProxy").value=cfg.proxy;$("#aiStat").textContent="";$("#aiStat").className="stat";
+  document.querySelectorAll("#aiMode button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===cfg.mode)));
+  $("#brainTxt").value=getBrain();$("#brainSrc").textContent=brainSource();$("#brainStat").textContent="";
+  show("settings");
+}
+$("#openSettings").onclick=openSettings;
+$("#setBack").onclick=()=>{updateMode();show(setReturn)};
+$("#eye").onclick=()=>{const k=$("#gKey");k.type=k.type==="password"?"text":"password"};
+document.querySelectorAll("#aiMode button").forEach(b=>b.onclick=()=>{cfg.mode=b.dataset.m;saveCfg();document.querySelectorAll("#aiMode button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));updateMode()});
+$("#saveAI").onclick=async()=>{
+  const s=$("#aiStat");cfg.key=$("#gKey").value.trim();cfg.model=$("#gModel").value.trim();cfg.proxy=$("#gProxy").value.trim();saveCfg();updateMode();
+  if(serverUrl()){s.className="stat";s.textContent="نجربوا في الخادم…";const j=await checkQuota();if(j){s.className="stat ok";s.textContent=`✓ الخادم شغال! باقيلك ${j.remaining} من ${j.limit} منشور اليوم`}else{s.className="stat bad";s.textContent="الخادم ما ردش، تأكد من الرابط ومن إعدادات Cloudflare"}return}
+  if(!cfg.key){s.className="stat";s.textContent="تحفظ بدون مفتاح: التطبيق يكتب من المنشورات الجاهزة";return}
+  s.className="stat";s.textContent="نجربوا في المفتاح…";
+  try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model||DEFAULT_MODEL)}`,{headers:{"x-goog-api-key":cfg.key}});
+    if(r.ok){s.className="stat ok";s.textContent="✓ المفتاح شغال! من توا كل منشور بالذكاء"}else{let m="";try{m=(await r.json()).error.message}catch(e){}s.className="stat bad";s.textContent=(r.status===404?"المفتاح تمام بس اسم الموديل غلط":"المفتاح ما نفعش")+" ("+r.status+") "+m.slice(0,80)}}
+  catch(e){s.className="stat bad";s.textContent="ما فيش نت توا، جرب بعدين (المفتاح تحفظ)"}
+};
+$("#brainSave").onclick=()=>{const v=$("#brainTxt").value.trim();if(v.length<50){$("#brainStat").className="stat bad";$("#brainStat").textContent="القواعد قصيرة واجد، رجّع الأصلي ولا زيد";return}
+  if(v===baseBrain())ls.del("ektbli_brain_local");else ls.set("ektbli_brain_local",v);
+  $("#brainSrc").textContent=brainSource();$("#brainStat").className="stat ok";$("#brainStat").textContent="✓ تحفظ. المنشورات الجاية تتبع القواعد الجديدة"};
+$("#brainReset").onclick=()=>{ls.del("ektbli_brain_local");$("#brainTxt").value=baseBrain();$("#brainSrc").textContent=brainSource();$("#brainStat").className="stat ok";$("#brainStat").textContent="✓ رجعت النسخة الأصلية"};
+$("#brainDown").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("#brainTxt").value],{type:"text/markdown"}));a.download="brain.md";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+$("#brainFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("#brainTxt").value=String(r.result);$("#brainSave").click()};r.readAsText(f);e.target.value=""});
+$("#goMaker").onclick=()=>openMaker("settings");
+$("#goShop").onclick=()=>show("shop");
+
+loadBrainFile();checkQuota();
+if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js").catch(()=>{}));
+
+/* ---------- start: first time → design writer → shop → posts; next time straight to posts ---------- */
+(function start(){
+  const saved=store.get(),setup=setupStore.get();
+  if(setup){st.dialect=setup.dialect||"بنغازي";st.shop=setup.shop;st.shopLabel=setup.shopLabel;st.name=setup.name;$("#pageName").value=setup.page||"";if(st.shop==="شي ثاني"){$("#otherBiz").hidden=false;$("#otherBiz").value=st.shopLabel}}
+  tiles();paintAll();dialectSeg();ctypeChips();updateMode();
+  if(!saved)openMaker(null);else if(setup)goCreate();else show("shop");
+})();
+}
+</script>
+</body>
+</html>
