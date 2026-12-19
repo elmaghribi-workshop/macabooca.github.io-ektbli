@@ -6,6 +6,7 @@
 <title>اكتبلي</title>
 <meta name="claude:search" content="Arabic app that writes ready-to-post Facebook posts, ads and product descriptions in Libyan dialect (Benghazi or Tripoli) for shops. You design a glowing writer character, pick your shop type and a tone, then tap once to get a post shown as a Facebook card to copy. Dark night theme with warm orange glow; works offline with built-in posts.">
 <meta name="theme-color" content="#0A0A0C">
+<script>try{if(localStorage.getItem("ektbli_ui")==="light"){document.documentElement.dataset.ui="light";document.querySelector('meta[name="theme-color"]').content="#FFFFFF"}}catch(e){}</script>
 <meta name="description" content="اكتبلي: منشورات فيسبوك وإعلانات باللهجة الليبية في ثانية">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -135,6 +136,34 @@ details[open] summary{margin-bottom:8px}
 .thinking .cbob{animation-duration:.7s!important}.thinking .cglow{animation-duration:.8s!important}
 .btn[disabled]{opacity:.85;cursor:wait}
 .toast{background:linear-gradient(160deg,rgba(44,38,50,.98),rgba(22,20,28,.98))!important;border:1px solid rgba(255,138,76,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 32px -6px var(--glow)!important;bottom:150px!important;width:max-content;max-width:86vw;text-align:center;line-height:1.6;padding:12px 18px!important;border-radius:16px!important;z-index:20!important}
+
+/* ================= LIGHT MODE (Settings > المظهر) — same glow system on white ================= */
+html[data-ui=light]{--bg:#FFFFFF;--mute:#6E6878;--glass:rgba(20,10,30,.04);--edge:rgba(20,10,30,.12)}
+html[data-ui=light],html[data-ui=light] body{background:#FFFFFF;color:#1A1220}
+html[data-ui=light] .scr{background:radial-gradient(120% 55% at 50% -12%,rgba(255,138,76,.24),rgba(255,138,76,0) 60%),radial-gradient(90% 40% at 50% 112%,rgba(255,107,107,.18),rgba(255,107,107,0) 60%),#FFFFFF}
+html[data-ui=light] :is(#maker .box,.tile,.more,.sheet,.pill,.round,.back,.ghost,.chip,#maker .opt,#maker .seg button,#maker .mchip,#maker .tag,.gbox,.gseg button,.sbtn,.modeTag){
+  background:linear-gradient(160deg,#FFFFFF,#FFF5EE 55%,#FFFFFF)!important;color:#1A1220;
+  border:1px solid rgba(255,138,76,.25);box-shadow:inset 0 1px 0 #fff,0 12px 28px -16px rgba(255,120,60,.55)}
+html[data-ui=light] :is(.tile,#maker .opt,#maker .seg button,#maker .mchip,.gseg button,.chip)[aria-pressed=true]{
+  border:2px solid var(--glow);background:linear-gradient(160deg,rgba(255,190,140,.45),rgba(255,138,76,.14))!important;box-shadow:inset 0 1px 0 #fff,0 0 24px -4px var(--glow)}
+html[data-ui=light] .btn{color:#1A0E08}
+html[data-ui=light] .fld{background:#FFFFFF!important;color:#1A1220;border-color:rgba(20,10,30,.16);box-shadow:inset 0 1px 2px rgba(20,10,30,.06)}
+html[data-ui=light] .fld::placeholder{color:#9A94A3}
+html[data-ui=light] .sheet{background:linear-gradient(160deg,#FFFFFF,#FFF3EA)!important;box-shadow:inset 0 1px 0 #fff,0 -10px 50px -18px var(--glow)!important}
+html[data-ui=light] #maker .stage{background:rgba(255,255,255,.8)!important;border-bottom:1px solid rgba(20,10,30,.06)}
+html[data-ui=light] #maker .gobar{background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.95) 35%)!important}
+html[data-ui=light] #maker .bub{background:#FFF1E6;color:#1A1220;box-shadow:0 0 22px -8px var(--glow)}
+html[data-ui=light] .toast{background:linear-gradient(160deg,#FFFFFF,#FFF3EA)!important;color:#1A1220!important}
+html[data-ui=light] svg[stroke="#fff"]{stroke:#1A1220}
+html[data-ui=light] .back,html[data-ui=light] .round,html[data-ui=light] .eye{color:#1A1220}
+html[data-ui=light] .photo{border-color:rgba(20,10,30,.25);background:rgba(255,138,76,.06);color:#1A1220}
+html[data-ui=light] .editdot{background:#1A1220;color:#FFFFFF}
+html[data-ui=light] #av,html[data-ui=light] .band{background:#1A1220!important}
+html[data-ui=light] .stat.ok{color:#0E8A5A}html[data-ui=light] .stat.bad{color:#C4303A}
+html[data-ui=light] .tile svg{filter:drop-shadow(0 0 5px rgba(255,138,76,.35))}
+html[data-ui=light] .tile[aria-pressed=true] svg{color:#B8501A}
+html[data-ui=light] #dialect button[aria-pressed=true] small{color:#B8501A}
+html[data-ui=light] h1{text-shadow:0 0 24px rgba(255,138,76,.25)}
 </style>
 </head>
 <body>
@@ -326,6 +355,10 @@ details[open] summary{margin-bottom:8px}
 <!-- ============ 4 · SETTINGS ============ -->
 <section class="scr" id="settings" hidden>
   <div class="rtop"><button class="back" id="setBack" aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span style="font-weight:700;font-size:26px">الإعدادات</span></div>
+  <div class="gbox">
+    <h2>🎨 المظهر</h2>
+    <div class="gseg" id="uiMode" role="group" aria-label="المظهر"><button type="button" data-u="dark">🌙 داكن</button><button type="button" data-u="light">☀️ فاتح</button></div>
+  </div>
   <div class="gbox">
     <h2>✦ الذكاء الاصطناعي</h2>
     <p>لما تفتح التطبيق داخل Claude، يكتب بذكاء Claude تلقائياً. برا Claude (على GitHub)، حط مفتاح Gemini تحت، ولا يكتب من المنشورات الجاهزة بدون نت.</p>
@@ -1028,6 +1061,11 @@ $("#brainReset").onclick=()=>{ls.del("ektbli_brain_local");$("#brainTxt").value=
 $("#brainDown").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("#brainTxt").value],{type:"text/markdown"}));a.download="brain.md";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
 $("#brainFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("#brainTxt").value=String(r.result);$("#brainSave").click()};r.readAsText(f);e.target.value=""});
 $("#goMaker").onclick=()=>openMaker("settings");
+function applyUI(u){if(u==="light")document.documentElement.dataset.ui="light";else delete document.documentElement.dataset.ui;
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=u==="light"?"#FFFFFF":"#0A0A0C";
+  document.querySelectorAll("#uiMode button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.u===u)))}
+applyUI(ls.get("ektbli_ui")==="light"?"light":"dark");
+document.querySelectorAll("#uiMode button").forEach(b=>b.onclick=()=>{ls.set("ektbli_ui",b.dataset.u);applyUI(b.dataset.u)});
 let PF=getProfile();
 function pfSeg(id,key){document.querySelectorAll(id+" button").forEach(b=>{b.setAttribute("aria-pressed",String(PF[key]===b.dataset.v));b.onclick=()=>{PF[key]=PF[key]===b.dataset.v?"":b.dataset.v;pfSeg(id,key)}})}
 function pfFill(){PF=getProfile();$("#pfServices").value=PF.services||"";$("#pfOrder").value=PF.order||"";$("#pfPhrases").value=PF.phrases||"";$("#pfSamples").value=PF.samples||"";pfSeg("#pfVoice","voice");pfSeg("#pfEmoji","emoji");$("#pfStat").textContent=""}
