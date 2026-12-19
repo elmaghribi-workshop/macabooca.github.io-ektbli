@@ -318,6 +318,7 @@ details[open] summary{margin-bottom:8px}
   <div style="position:relative;margin-top:auto;display:flex;flex-direction:column;gap:10px">
     <button class="btn" id="copy" style="height:60px;font-size:22px">انسخ وانشر</button>
     <button class="ghost" id="again">سحر ثاني ✦</button>
+    <div class="chips" id="alts" hidden role="group" aria-label="المسودات"></div>
     <div class="chips"><button class="chip" data-t="shorter">أقصر</button><button class="chip" data-t="funnier">أضحك</button><button class="chip" data-t="bolder">أجرأ</button><button class="chip" data-t="better">أحسن بواجد ✦</button></div>
   </div>
 </section>
@@ -355,6 +356,20 @@ details[open] summary{margin-bottom:8px}
     <div class="stat" id="brainStat" role="status"></div>
   </div>
   <div class="gbox">
+    <h2>🏪 ملف محلك</h2>
+    <p>كل ما تعطي معلومات حقيقية أكثر، المنشورات تطلع أدق وبصوتك انت. الذكاء يستعمل بس اللي تكتبه هنا، وما يخترعش.</p>
+    <label class="lbl2" for="pfServices">خدمات مؤكدة (مثلاً: توصيل لبنغازي، دفع عند الاستلام)</label><input class="fld" id="pfServices">
+    <label class="lbl2" for="pfOrder">كيف يطلب الزبون (رقم، ماسنجر، عنوان)</label><input class="fld" id="pfOrder">
+    <span class="lbl2">شخصيتك في الكتابة</span>
+    <div class="gseg" id="pfVoice" role="group" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button type="button" data-v="جدي وخبير">جدي</button><button type="button" data-v="وسط، ودود">وسط</button><button type="button" data-v="خفيف دم">خفيف دم</button></div>
+    <span class="lbl2">الإيموجي</span>
+    <div class="gseg" id="pfEmoji" role="group"><button type="button" data-v="قليل">قليل</button><button type="button" data-v="عادي">عادي</button></div>
+    <label class="lbl2" for="pfPhrases">عبارات تحبها (اختياري)</label><input class="fld" id="pfPhrases" placeholder="مثلاً: تبارك الرحمن، يا زبونا المحترم">
+    <label class="lbl2" for="pfSamples">منشورات كتبتها انت قبل (اختياري، باش يتعلم صوتك)</label><textarea class="fld" id="pfSamples" style="height:140px"></textarea>
+    <button class="btn sm" id="pfSave">احفظ ملف المحل</button>
+    <div class="stat" id="pfStat" role="status"></div>
+  </div>
+  <div class="gbox">
     <h2>الكاتب والمحل</h2>
     <div class="row"><button class="sbtn" id="goMaker" type="button">عدّل الكاتب</button><button class="sbtn" id="goShop" type="button">المحل واللهجة</button></div>
   </div>
@@ -383,7 +398,37 @@ details[open] summary{margin-bottom:8px}
 - **بليغ:** إيقاع وسجع خفيف وصور جميلة، من غير تكلف.
 - **فخم:** هادي وواثق وراقي، جمل قصيرة، بدون إيموجي واجد.
 - **عرض وأسعار:** السعر والتخفيض هم البطل (فوق)، والعروض في نقاط. بس الأرقام اللي عطاها صاحب المحل.
+- **نصيحة:** معلومة مفيدة يحفظها الزبون (غلطات، دليل سريع، سؤال وجواب)، والبيع يجي بعدها بهدوء.
+- **مشاعر:** عميق وصادق، للمنشورات الشخصية والشكر والمواقف الصعبة. بدون دراما ولا نكت.
 - **إبداعي:** اختار أسلوب من مكتبة الأساليب (القسم 7).
+
+### النكتة حسب الموقف
+- النكتة تجيب انتباه، لكن تنقص الثقة في المواضيع الجدية. **ممنوع النكت** في: العيادات والمستشفيات، الأخبار الحزينة والتعازي، الشكاوي، والمنشورات الرسمية. هنا الأسلوب مطمّن وواضح.
+- الحلويات والكافيات والمطاعم والملابس: النكتة الخفيفة تصلح.
+- الورش والسيارات والبناء: ثقة وخبرة أولاً، ونكتة صغيرة بس لو جات طبيعية.
+- الإبداع الزين هو اللي **جديد ويناسب المنتج** مع بعض. أسلوب غريب ما يركبش على المنتج أسوأ من منشور عادي.
+
+## 2.5 اختار الخطة قبل ما تكتب (في راسك، ما تكتبهاش)
+اسأل: منو الزبون؟ إيش الهدف (بيع، ثقة، تفاعل، تعريف، تعبير)؟ بعدين اختار الطريقة اللي تناسب:
+- **انتباه ← اهتمام ← رغبة ← فعل (AIDA):** للإعلانات.
+- **مشكلة ← نحركها ← الحل (PAS):** لمنتج يحل وجع حقيقي (ميكانيكي، عيادة).
+- **ميزة ← فايدة ← إحساس (FAB):** لوصف المنتجات.
+- **قبل ← بعد ← الجسر:** للخدمات.
+- **قصة:** موقف ← مشكلة ← لحظة التحول ← المعنى.
+- **رد على التردد:** خوفه ← توضيح ← دليل حقيقي ← الخطوة الجاية.
+- **فضول:** سؤال يشد ← جواب مفيد.
+- **تضاد:** موقفين يعرفهم الكل ومختلفين (يضحك ويعلق في الراس).
+- **قيمة أولاً:** عطيه فايدة قبل ما تطلب منه يشري.
+هذي أدوات تختار منها بذكاء، مش قوالب تعبّيها.
+
+## 2.6 اكتب 3 مسودات واختار الأحسن
+اكتب 3 نسخ مختلفة فعلاً (زاوية أو بداية مختلفة، نفس الأسلوب المطلوب ونفس الحقايق). قيّمهم بالقسم 13، وحط الأحسن هو الأول، والاثنين الباقيين بدائل.
+
+## 2.7 ملف المحل (لو موجود)
+لو صاحب المحل عطى ملف محله (الخدمات المؤكدة، كيف يطلب الزبون، شخصيته، الإيموجي، عبارات يحبها، أمثلة من كتابته):
+- استعمل الحقايق اللي فيه (توصيل، دفع عند الاستلام، رقم، عنوان) **بس هذي**، وما تزيدش عليها.
+- اكتب بصوته هو: لو جدي خليك جدي، لو خفيف دم خليك خفيف، وقلّد طريقة كتابته في أمثلته (من غير ما تنقل أفكاره كما هي).
+- عبارات يحبها: استعمل وحدة منهم لو تركب، مش كلهم في منشور واحد.
 
 ## 3. شن يعني "منشور أحسن" (المستوى المطلوب)
 لما يطلب "أحسن" أو "أعمق" أو "أضحك"، ما تصلحش نفس المنشور شوية. **ابدا من الصفر** بصوت جديد. القواعد:
@@ -424,6 +469,7 @@ details[open] summary{margin-bottom:8px}
 - واجد، مش هلبة (هلبة كلمة غرب) · ساهلة بكل، مش ساهلة واجد ("واجد" للكمية بس: ألوان واجد)
 - تكمل، مش تخلص (قبل ما تكمل الكمية) · تفتح الدولاب، مش تحل · ريح راسك، مش ريح بالك
 - المشكله، مش الحكاية · ما عنديش ما نلبس · طرفين أو ثلاثة، مش حبتين
+- ليش، مش علاش · دبش ولا ملابس، مش حوايج (حوايج كلمة غرب)
 - تشري (تشتري) · تروّح (ترجع للحوش) · شكارة (كيس) · منو منكم، مش منو فيكم · ولد بنغازي
 - يكسد (يقعد ويونس في الكافي) · الجو أمقنط · الكبايه ساخنه نار · ما تخليش النوم يغلبك وتنعس
 - المحرك، مش الموتور · الفرينوات، مش الفرامل · في لامبه علمت في الكوادرو (الطبلون) · تديرها بيك (تتعطل) · بدت تدير في صوت
@@ -454,6 +500,7 @@ details[open] summary{margin-bottom:8px}
 
 ### قاموس طرابلس (مسودة أولى، تتصحح مع الوقت)
 - "شنو / شن" للسؤال · "علاش" · "قداش" (بكم) · "باش"
+- "بورزة" (شكارة) · "حوايج" (دبش، ملابس)
 - "غدوة" · "هلبا" · "باهي" · "توا" · "نبي / تبي" · "فوت علينا"
 - "يا جماعة" · "يا خوي" · "يعطيك الصحة"
 - لو مش متأكد من كلمة، استعمل كلمة ليبية مشتركة.
@@ -464,6 +511,11 @@ details[open] summary{margin-bottom:8px}
 - استعمل بس اللي في الصورة أو اللي كتبه صاحب المحل.
 - الاستعجال ("الكمية محدودة") بس لو صاحب المحل قاله.
 - القصص الخيالية مسموحة لما يكون واضح إنها لعب (تبدا بـ "تخيّل").
+
+### الصورة: المؤكد والمجهول
+- **مؤكد:** اللي يبان في الصورة فعلاً (نوع المنتج، اللون، الكتابة على العلبة، رقم القطعة لو مقروء) واللي قاله صاحب المحل.
+- **مجهول (ما تقولهش):** السعر، يركب على أي سيارة، الضمان، أصلي ولا تقليد، متوفر ولا لا. لو يهم الزبون، خليه يسأل ("اسألنا على رقم القطعة ونوع سيارتك").
+- لو مش متأكد إيش المنتج في الصورة، اكتب على المحل بشكل عام ولا على اللي قاله صاحب المحل بس.
 
 ## 6. أسرار الكتابة المقنعة
 1. **السطر الأول هو كل شي.** فيسبوك يقص بعد حوالي 125 حرف. السطر الأول لازم يوقف الإصبع بروحه.
@@ -553,8 +605,15 @@ details[open] summary{margin-bottom:8px}
 • الضمان: لين آخر طرف
 
 ## 13. افحص قبل ما ترد
-قيّم من 10: يشد من السطر الأول؟ / مكتوب بإتقان ومش حشو؟ / فيه تفصيلة حقيقية؟ / يحس كأنه كاتبه ولد بنغازي؟ / الأسلوب هو اللي طلبه صاحب المحل؟ / صادق؟
-أي حاجة تحت 8، عاود كتابتها. ردّ بالنص النهائي بس.
+**شرط أول:** أي معلومة مخترعة (سعر، عرض، كلام زبون، توصيل، ضمان، "يركب على…") = المنشور مرفوض حتى لو كان مبدع. عاود كتابته.
+بعدين قيّم كل مسودة من 100:
+- اللهجة طبيعية ولد بنغازي يكتبها؟ (25)
+- يناسب الزبون والهدف والمجال؟ (20)
+- واضح وسهل القراية وإيقاعه زين؟ (15)
+- جديد ويناسب المنتج (مش غريب بس)؟ (15)
+- يقنع ولا يحرك إحساس فعلاً؟ (15)
+- مختلف عن المنشور اللي قبله (البداية والفكرة)؟ (10)
+أي مسودة تحت 80، عاود كتابتها. ردّ بالنتيجة النهائية بس.
 </script>
 
 <script>
@@ -621,14 +680,16 @@ const NCTA=["ابعثلنا عالخاص 📩","مر علينا ولا ابعث�
 function normalPost(o,tone){
   const N=NORMAL[o.shop]||NORMAL["_"],x=buildCtx(o);
   const body=N.b.map(t=>t.replace("{P}",x.P));
-  let L=[rnd(N.h),body[0],x.DL,body[1]||"",rnd(N.e),rnd(NCTA)];
+  const PF=getProfile();
+  let L=[rnd(N.h),body[0],x.DL,body[1]||"",rnd(N.e),PF.services?"✅ "+PF.services:"",rnd(NCTA),PF.order?"📍 "+PF.order:""];
+  if(PF.emoji==="قليل")L=L.map(l=>l.replace(/\s*\p{Extended_Pictographic}\uFE0F?/gu,""));
   if(tone==="مضحك")L.splice(L.length-1,0,rnd(FUNNY));
   if(tone==="فخم")L=L.map(l=>l.replace(/\s*\p{Extended_Pictographic}\uFE0F?/gu,"").replace(/\s*😅|\s*😄/g,""));
   if(tone==="عروض")L=["🔥 عروض "+x.S,x.P+(x.D?": "+x.D:""),"أسعار في متناول الجميع، واسألنا على عروض اليوم",rnd(NCTA)];
   return {fmt:tone,band:(tone==="عروض"?"🔥 عروض ":"✨ ")+x.S,lines:L};
 }
-const TONES=["عادي","مضحك","قصة","بليغ","فخم","عروض","إبداعي"];
-const TONEDESC={"عادي":"منشور طبيعي متقن يشد (الافتراضي، القسم 2). مش مضحك بالقوة ومش أسلوب إبداعي.","مضحك":"نكتة ليبية خفيفة ومحترمة من الحياة اليومية، والمعلومة واضحة.","قصة":"قصة اليوم: موقف قصير يتحكى بابتسامة (بدون اختراع حقايق، ولا خليها واضحة إنها تخيّل).","بليغ":"إيقاع وسجع خفيف وصور جميلة، بدون تكلف.","فخم":"هادي، واثق، راقي، جمل قصيرة، إيموجي قليل أو ما فيش.","عروض":"السعر والتخفيض هم البطل، والعروض في نقاط، بالأرقام اللي عطاها صاحب المحل بس.","إبداعي":"اختار أسلوب من مكتبة الأساليب الإبداعية (القسم 7)، مختلف عن اللي قبله."};
+const TONES=["عادي","مضحك","قصة","نصيحة","مشاعر","بليغ","فخم","عروض","إبداعي"];
+const TONEDESC={"عادي":"منشور طبيعي متقن يشد (الافتراضي، القسم 2). مش مضحك بالقوة ومش أسلوب إبداعي.","مضحك":"نكتة ليبية خفيفة ومحترمة من الحياة اليومية، والمعلومة واضحة.","قصة":"قصة اليوم: موقف قصير يتحكى بابتسامة (بدون اختراع حقايق، ولا خليها واضحة إنها تخيّل).","بليغ":"إيقاع وسجع خفيف وصور جميلة، بدون تكلف.","فخم":"هادي، واثق، راقي، جمل قصيرة، إيموجي قليل أو ما فيش.","عروض":"السعر والتخفيض هم البطل، والعروض في نقاط، بالأرقام اللي عطاها صاحب المحل بس.","نصيحة":"معلومة مفيدة يحفظها الزبون (غلطات، دليل سريع، سؤال وجواب)، والبيع بهدوء في الآخر.","مشاعر":"عميق وصادق وهادي، بدون دراما ولا نكت.","إبداعي":"اختار أسلوب من مكتبة الأساليب الإبداعية (القسم 7)، مختلف عن اللي قبله."};
 function buildCtx({shop,name,productName,description}){
   const d=SHOPDATA[shop]||SHOPDATA["_"];
   const D=(description||"").trim();
@@ -647,8 +708,8 @@ async function generatePost({shop,name,productName,description,photo,tweak,tone}
     return Object.assign({},st.post,{lines:L,text:tidy(L)});
   }
   tone=tone||"عادي";
-  if(tone!=="إبداعي"&&tone!=="قصة"&&tone!=="بليغ"){const n=normalPost({shop,name,productName,description},tone);return {fmt:n.fmt,band:n.band,lines:n.lines,text:tidy(n.lines),img:photo||""}}
-  if(tone==="قصة"||tone==="بليغ"){const f=FORMATS.find(f=>f.fmt===(tone==="قصة"?rnd(["قصة","ورا الكواليس"]):"بليغ"));const lines=f.b(buildCtx({shop,name,productName,description}));return {fmt:tone,band:f.band,lines,text:tidy(lines),img:photo||""}}
+  if(!["إبداعي","قصة","بليغ","نصيحة"].includes(tone)){const n=normalPost({shop,name,productName,description},tone);return {fmt:n.fmt,band:n.band,lines:n.lines,text:tidy(n.lines),img:photo||""}}
+  if(tone==="قصة"||tone==="بليغ"||tone==="نصيحة"){const f=FORMATS.find(f=>f.fmt===(tone==="قصة"?rnd(["قصة","ورا الكواليس"]):tone==="نصيحة"?rnd(["غلطات","أسئلة تتكرر"]):"بليغ"));const lines=f.b(buildCtx({shop,name,productName,description}));return {fmt:tone,band:f.band,lines,text:tidy(lines),img:photo||""}}
   const pool=FORMATS.filter(f=>!recent.includes(f.fmt));
   const f=rnd(pool.length?pool:FORMATS);
   recent=[f.fmt].concat(recent).slice(0,4);
@@ -687,13 +748,16 @@ async function make(tweak,ctype){
   if(useClaude()){try{post=await claudePost(inp)}catch(e){if(e&&e.code==="not_granted")toast("وافق على Claude باش يكتبلك بالذكاء ✦");else if(e&&e.code==="rate_limited")toast("Claude مشغول شوية، هذا منشور بداله");else toast("Claude ما ردش، هذا منشور بداله")}}
   if(!post&&useAI()){try{post=await aiPost(inp)}catch(e){toast(aiErr(e))}}else if(!post&&limitHit()&&cfg.mode!=="offline")toast(aiErr({limit:true}));
   if(!post){if(tweak&&st.post&&!st.post.lines)inp.tweak=null;post=await generatePost(inp);post.ai=false;if(inp.ctype!=="فيسبوك"&&!aiOn())toast("الإعلان ووصف المنتج يطلعوا أحسن بالذكاء ✦")}
-  post.ctype=inp.ctype;post.tone=inp.tone;st.post=post;thinking(false);busy=false;updateMode();reveal();
+  post.ctype=inp.ctype;post.tone=inp.tone;if(!tweak){const f=String(post.text||"").split("\n")[0].trim().slice(0,40);if(f)recentOpen=[f].concat(recentOpen.filter(x=>x!==f)).slice(0,3)}st.post=post;thinking(false);busy=false;updateMode();reveal();
 }
 $("#tapChar").onclick=()=>make(null,"فيسبوك");$("#instant").onclick=()=>make(null,"فيسبوك");$("#precise").onclick=()=>make(null,st.ctype);
 
 /* ---------- screen 3 ---------- */
+function altChips(){const p=st.post,box=$("#alts");box.innerHTML="";const v=p.variants||[];box.hidden=v.length<2;
+  v.forEach((x,i)=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=i===0?"الأحسن ✦":"بديل "+i;b.setAttribute("aria-pressed",String(i===(p.vi||0)));
+    b.onclick=()=>{p.vi=i;p.text=x.text;p.fmt=x.fmt;$("#ptext").textContent=x.text;$("#fmt").textContent=x.fmt+" ✦";$("#copy").classList.remove("done");$("#copy").textContent="انسخ وانشر";altChips()};box.appendChild(b)})}
 function reveal(){
-  const p=st.post;$("#fmt").textContent=p.fmt+(p.ai?" ✦":"");$("#rName").textContent=st.name;$("#av").textContent=[...st.name][0]||"ص";
+  const p=st.post;altChips();$("#fmt").textContent=p.fmt+(p.ai?" ✦":"");$("#rName").textContent=st.name;$("#av").textContent=[...st.name][0]||"ص";
   $("#ptext").textContent=p.text;const pw=$("#pimg").parentElement;if(p.img){$("#pimg").src=p.img;pw.classList.remove("noimg")}else{$("#pimg").removeAttribute("src");pw.classList.add("noimg")}$("#band").textContent=p.band;
   $("#copy").classList.remove("done");$("#copy").textContent="انسخ وانشر";
   const card=$("#card");card.classList.remove("rise");void card.offsetWidth;card.classList.add("rise");
@@ -831,7 +895,8 @@ const brainSource=()=>ls.get("ektbli_brain_local")?"✎ نسختك المعدّ�
 
 const OUT=`## شكل الرد (قاعدة تقنية، ما تتغيرش)
 رد بـ JSON بس، بدون أي كلام قبله ولا بعده، بالشكل هذا:
-{"format":"اسم الأسلوب اللي استعملته بكلمة أو كلمتين (مثلاً: مرسوم ملكي)","band":"عنوان قصير يتطبع على الصورة، 2 لـ 6 كلمات مع إيموجي، أقل من 32 حرف","text":"النص كامل جاهز للنسخ والنشر، الأسطر مفصولة بـ \\n"}`;
+{"format":"اسم الأسلوب اللي استعملته بكلمة أو كلمتين (مثلاً: مرسوم ملكي)","band":"عنوان قصير يتطبع على الصورة، 2 لـ 6 كلمات مع إيموجي، أقل من 32 حرف","text":"أحسن مسودة، النص كامل جاهز للنسخ والنشر، الأسطر مفصولة بـ \\n","alternatives":[{"format":"زاوية المسودة الثانية","text":"المسودة الثانية كاملة"},{"format":"زاوية المسودة الثالثة","text":"المسودة الثالثة كاملة"}]}
+لما يكون الطلب تعديل على منشور قديم، alternatives تقدر تكون فاضية [].`;
 const TW={shorter:"أقصر بشكل واضح (حوالي نص الطول): خلي الهوك القوي والنداء في الآخر",funnier:"أضحك: زيد نكتة ليبية خفيفة ومحترمة من الحياة اليومية",bolder:"أجرأ: هوك أقوى وصوت أوثق وأقصر جمل، بدون أي كذب ولا وعود ما قالهاش صاحب المحل",better:"أحسن بواجد: ابدا من الصفر بصوت جديد حسب القسم 3 (ورّي ما تقولش، تفصيلة حقيقية، صوت واثق وقصير، صورة وحدة تعلق في الراس، احذف الحشو). مش تصليح خفيف"};
 const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 let recentAI=[];
@@ -847,17 +912,32 @@ function buildMsg(o){
       o.description?`كلام صاحب المحل على المنتج: ${o.description}`:"",
       o.photo?"فيه صورة مرفقة للمنتج: اوصف بس اللي يبان فيها فعلاً، وما تخمنش أسعار ولا مكونات.":"",
       `الأسلوب: ${o.tone||"عادي"} — ${TONEDESC[o.tone||"عادي"]}`,
+      profileText(),
+      recentOpen.length?`ما تبداش بنفس بداية المنشورات اللي قبل: ${recentOpen.map(x=>"«"+x+"»").join("، ")}`:"",
       (o.tone==="إبداعي"&&recentAI.length)?`استعمل أسلوب إبداعي مختلف عن هذي (استعملناها قريب): ${recentAI.join("، ")}`:"",
       `اليوم: ${DAYS[d.getDay()]} ${d.getDate()}/${d.getMonth()+1} (استعمله بس لو يناسب فعلاً).`].filter(Boolean).join("\n");
   }
   return msg;
 }
+const PFK=["services","order","voice","emoji","phrases","samples"];
+function getProfile(){try{return JSON.parse(ls.get("ektbli_profile"))||{}}catch(e){return {}}}
+function profileText(){const p=getProfile(),L=[];
+  if(p.services)L.push("خدمات مؤكدة من صاحب المحل: "+p.services);
+  if(p.order)L.push("كيف يطلب الزبون: "+p.order);
+  if(p.voice)L.push("شخصية صاحب المحل في الكتابة: "+p.voice);
+  if(p.emoji)L.push("الإيموجي: "+p.emoji);
+  if(p.phrases)L.push("عبارات يحبها: "+p.phrases);
+  if(p.samples)L.push("أمثلة من كتابة صاحب المحل (قلّد صوته، ما تنقلش أفكاره):\n"+String(p.samples).slice(0,1500));
+  return L.length?"ملف المحل (القسم 2.7):\n"+L.join("\n"):"";}
+let recentOpen=[];
 function parseAI(txt,o){
   let out=null;try{out=JSON.parse(txt)}catch(e){const m=String(txt).match(/\{[\s\S]*\}/);if(m)try{out=JSON.parse(m[0])}catch(e2){}}
   if(!out||!out.text)throw new Error("empty");
   const fmt=String(out.format||o.tone||"✦").slice(0,24);
   if(!o.tweak)recentAI=[fmt].concat(recentAI.filter(x=>x!==fmt)).slice(0,4);
-  return {fmt,band:String(out.band||fmt).slice(0,40),text:String(out.text).replace(/\\n/g,"\n").trim(),img:o.photo||"",ai:true};
+  const fix=t=>String(t||"").replace(/\\n/g,"\n").trim();
+  const variants=[{fmt,text:fix(out.text)}].concat((Array.isArray(out.alternatives)?out.alternatives:[]).filter(v=>v&&v.text).slice(0,2).map(v=>({fmt:String(v.format||fmt).slice(0,24),text:fix(v.text)})));
+  return {fmt,band:String(out.band||fmt).slice(0,40),text:variants[0].text,variants,vi:0,img:o.photo||"",ai:true};
 }
 /* Claude (works when the app is opened inside claude.ai; uses the viewer's Claude usage) */
 let CL=null;
@@ -948,6 +1028,11 @@ $("#brainReset").onclick=()=>{ls.del("ektbli_brain_local");$("#brainTxt").value=
 $("#brainDown").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("#brainTxt").value],{type:"text/markdown"}));a.download="brain.md";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
 $("#brainFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("#brainTxt").value=String(r.result);$("#brainSave").click()};r.readAsText(f);e.target.value=""});
 $("#goMaker").onclick=()=>openMaker("settings");
+let PF=getProfile();
+function pfSeg(id,key){document.querySelectorAll(id+" button").forEach(b=>{b.setAttribute("aria-pressed",String(PF[key]===b.dataset.v));b.onclick=()=>{PF[key]=PF[key]===b.dataset.v?"":b.dataset.v;pfSeg(id,key)}})}
+function pfFill(){PF=getProfile();$("#pfServices").value=PF.services||"";$("#pfOrder").value=PF.order||"";$("#pfPhrases").value=PF.phrases||"";$("#pfSamples").value=PF.samples||"";pfSeg("#pfVoice","voice");pfSeg("#pfEmoji","emoji");$("#pfStat").textContent=""}
+$("#openSettings").addEventListener("click",pfFill);$("#modeTag").addEventListener("click",pfFill);
+$("#pfSave").onclick=()=>{PF.services=$("#pfServices").value.trim();PF.order=$("#pfOrder").value.trim();PF.phrases=$("#pfPhrases").value.trim();PF.samples=$("#pfSamples").value.trim();ls.set("ektbli_profile",JSON.stringify(PF));$("#pfStat").className="stat ok";$("#pfStat").textContent="✓ تحفظ. المنشورات الجاية تستعمله"};
 $("#goShop").onclick=()=>show("shop");
 
 loadBrainFile();checkQuota();
