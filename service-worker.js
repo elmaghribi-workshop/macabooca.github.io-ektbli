@@ -1,6 +1,6 @@
 /* اكتبلي service worker: network first (always the newest app when online), cache when offline.
    Change VERSION whenever you upload a new index.html or brain.md. */
-const VERSION = "ektbli-2026-12-19d";
+const VERSION = "ektbli-2026-12-19e";
 const FILES = ["./", "index.html", "brain.md", "manifest.json", "icon-192.png", "icon-180.png"];
 
 self.addEventListener("install", e => {
