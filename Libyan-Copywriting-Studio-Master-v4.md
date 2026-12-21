@@ -1,3 +1,5 @@
+> **v5 note (native corrections take priority):** Benghazi uses ليش (not علاش), ابعثلنا, هذي, الحوش, شكارة, دبش, كاويش, شناب, جنيه (most common), ساهلة بكل, لا تستنى → ما ترجاش, في لامبه علمت في الكوادرو. Forms such as عشان، هضا، هضوما، نحنا are recorded candidates, not defaults. The app itself writes from brain.md + its approved examples.
+
 # Libyan Copywriting Studio — Master Operating System V4
 
 ## مختبر الإبداع والكتابة باللهجة الليبية
@@ -242,7 +244,7 @@ User-facing output may be only the post; any notes/visuals/suggestions outside c
 ### 6.1 Source hierarchy and preserved correction rules
 The original 75 Eastern user-source vocabulary/grammar preference records (plus 11 Western research leads) are kept unchanged in the data block. They have original context and review status. Treat them as user's edited profile, not nationwide prescriptions. These high-value preferences must be applied semantically; the complete machine-readable list is at the end.
 
-Examples of written preference: إيش رايك، مر علينا، تبدا يومك، ما تخليش النوم يغلبك وتنعس، يكسد in café context، الجو أمقنط، الكبايه اسخنه نار، بدت تدير في صوت، المحرك، الفرينوات، المبه علمت في الكوادرو، بكره، ما ترجاش، تديرها بيك، عالسريع، بيبان، رواشن، شكله جميل، لين يزيد الوجع، الكوشه، تفتح الدولاب، ما عنديش ما نلبس، ريح راسك، المشكله، اسهلة بكل، طرفين أو ثلاثة، تشري، تروّح، شكارة، منو منكم، ولد بنغازي أصلي، اختبار بسيط، واجد، جنيه/دينار، تكمل، سروال، جاكا/مالية، صباط، كاويش/سيدرو، كندرة، طاقية، خشم، أذان، شنب، كراع (context). Check exact spelling in baseline; preserve original source variants and meanings. No mechanical substitutions. 
+Examples of written preference: إيش رايك، مر علينا، تبدا يومك، ما تخليش النوم يغلبك وتنعس، يكسد in café context، الجو أمقنط، الكبايه ساخنه نار، بدت تدير في صوت، المحرك، الفرينوات، لامبه علمت في الكوادرو، بكره، ما ترجاش، تديرها بيك، عالسريع، بيبان، رواشن، شكله جميل، لين يزيد الوجع، الكوشه، تفتح الدولاب، ما عنديش ما نلبس، ريح راسك، المشكله، اساهلة بكل، طرفين أو ثلاثة، تشري، تروّح، شكارة، منو منكم، ولد بنغازي أصلي، اختبار بسيط، واجد، جنيه/دينار، تكمل، سروال، جاكا/مالية، صباط، كاويش/كاويش (أو سبيدرو)، كندرة، طاقية، خشم، أذان، شنب، كراع (context). Check exact spelling in baseline; preserve original source variants and meanings. No mechanical substitutions. 
 Use confirmed phrases like مكياطة، على أصولها، طازة، فيسع فيسع، خوذ، يبي/تبي، مستنيه، لين، بالظبط، خدمة نظيفة، سوم معقول، نص الطريق، حماية، دروج، مظلات، لحام نظيف، شغل متقن، ورينا، من غير ما تتعب، التلاجة، خبزة، لبن، خضرة، الصغار، حوشك، خاطرك في، مقروض، غريبة، كعك، تورتات، وحدة، يحلي يومك، ابعثلنا عالخاص، عطينا، تلقاه، ما فيش، مظبوط، فيسع قبل ما تكمل. A quality, freshness, delivery or durability phrase is usable as a claim **only** with confirmation; no automatic boasts.
 
 ### 6.2 Grammar and morphology (adapted consolidated rules; native review of new extensions)
@@ -267,7 +269,7 @@ Use confirmed phrases like مكياطة، على أصولها، طازة، في�
 | Dialogue | قالك (obviously imaginary joke or retelling with permission), قالي، قالتلي، قالولي، قتله/قلتله، قتلها، مشيت، لقيت، خذيت، روحت. Avoid invented first-person author experiences. Source named stories remain reference only. |
 | Movement and location | وانت خاش من …، تكمل طول، تلقانا على يدك اليمين، جنب، قدام، وانت راد من …; real confirmed path only. |
 | Relative time/numbers | توا/تو/توه where context fits, ديما، زمان، اللي فاتن، نهار، الصبح، القايله، قهوة العشية، بكره. Use exact currency/number if confirmed; never infer today from historical screenshot. |
-| Spelling | Casual ة/ه, الي/إلى, dropped hamza, qaf written ق, reductions ف/م/ع, optional initial alif and expressive lengthening in casual only. Keep coherent; polished commercial posts should not simulate typos. The original speaker prefers written forms like المبه، الكبايه، قويه، مشكله، جبنه، ابتسامه. Use standard Arabic for formal terms/hashtags where useful. |
+| Spelling | Casual ة/ه, الي/إلى, dropped hamza, qaf written ق, reductions ف/م/ع, optional initial alif and expressive lengthening in casual only. Keep coherent; polished commercial posts should not simulate typos. The original speaker prefers written forms like لامبه، الكبايه، قويه، مشكله، جبنه، ابتسامه. Use standard Arabic for formal terms/hashtags where useful. |
 | Register and courtesy | Warm respectful salutations or no greeting. Optional يا عرب بنغازي، يا زبونا المحترم، يا شباب يا خوتي، يا صبايا when audience matches; general welcome may fit. Blessings/dignity: ربي يبارك، ربي يحفظك، الله يبارك فيك; select sincere context. Don't obligate every writer to use religious phrasing or swear. |
 
 Sources include guide v3 §2–3, prompt v2, texts v2 and original Word sections 3–7. Guide v3's peer-observation examples vary across eastern cities and do not override the edited profile. Native reviewers should check pronunciation, ambiguous spellings and real contexts (especially dashboard term الكوادرو, إيش vs شن, and terms shared with western speech). 
@@ -297,10 +299,10 @@ Use the industry-specific quantity, unit, place, product, occasion and decision 
 ### 7.1 Playbooks by category
 
 - Car parts: make/model/year/engine/part number/side/brand/condition/warranty and price only if verified. Ask for vehicle details and confirm catalog fit; do not infer fit from appearance, recommend installation procedures, or promise safety/performance. Creative angle: cost of buying wrong part, common customer question, useful checklist, new arrival if confirmed.
-- Vehicle trading/workshops: real inspection records, actual mileage/import/auction timing, cash price, condition and repairs. Distinguish a hypothetical scene from actual sale. Terms الفريـنوات، المبه، الكوادرو، حديد نظيف only where supported; a photo is not a mechanical inspection. Auction announcement must use actual date/location/rules.
+- Vehicle trading/workshops: real inspection records, actual mileage/import/auction timing, cash price, condition and repairs. Distinguish a hypothetical scene from actual sale. Terms الفريـنوات، لامبه، الكوادرو، حديد نظيف only where supported; a photo is not a mechanical inspection. Auction announcement must use actual date/location/rules.
 - Grocery/animal-feed stores: verified price per unit or weight; price-first when a real deal, list offers clearly, do not infer freshness or delivery. For feed list species/life stage, pack weight, label directions, availability if supplied; no medical claims or dosing invented. Useful shopper lists and stock arrival announcements when confirmed.
 - Café/restaurant/sweets/home food: visible appearance and actual menu facts; sensory descriptions of visible texture or color, no assumed ingredients, allergens, taste, freshness, dietary suitability or delivery. Humor about familiar occasions, not a real customer incident unless supplied; family-friendly. Use appropriate colloquial names such as الكوشه، طرف، مكياطة. Do not encourage unsafe dieting or body-shaming jokes.
-- Clothing/shoes: type, photos, verified colors/measurements, size chart, fabric, care, return policy; do not assert no shrinkage or lifetime quality from a picture. Terms according to speaker preference: سروال، جاكا/مالية، صباط، سيدرو/كاويش، كندرة، طاقية. Use actual stock and styles.
+- Clothing/shoes: type, photos, verified colors/measurements, size chart, fabric, care, return policy; do not assert no shrinkage or lifetime quality from a picture. Terms according to speaker preference: سروال، جاكا/مالية، صباط، كاويش (أو سبيدرو)/كاويش، كندرة، طاقية. Use actual stock and styles.
 - Building supplies / metal / aluminum / furniture: measurements, materials, finish, intended use, lead time, install policy verified; useful checklist; no unsupported durability or safety claims.
 - Real estate: location, area, features, price, ownership/fees only verified; no discriminatory targeting or invented return projections.
 - Health/dental/physio: calm, respectful, no diagnosis, guarantee, urgency pressure or unsubstantiated claims; no presumed health condition in ad copy. Confirm services and credentials; if factual medical advice is requested, use appropriate verified sources and qualified review. 
@@ -712,7 +714,7 @@ The following catalog is consolidated from the supplied Creative Lab 2.0. It ret
 *Create a real information gap and close it.*
 
 **S041 / Unexpected question** — Ask about an overlooked, relevant detail.
-> علاش أول قطعة مقروض ديما من طرف الصينية؟
+> ليش أول قطعة مقروض ديما من طرف الصينية؟
 **S042 / Counterintuitive insight** — Challenge an assumption with a defensible reason.
 > مش كل صوت غريب معناه إنك تحتاج تبدّل قطعة.
 **S043 / Specific mystery** — Introduce a puzzle whose answer is in the post.
@@ -978,7 +980,7 @@ The following catalog is consolidated from the supplied Creative Lab 2.0. It ret
 > H033 — المسجل خدمته ممتازة. العطل هو اللي مزال.
 > H034 — القطوس مش عنده صاحب؛ عنده موظف مشتريات.
 > H035 — الطلبية في الطريق، لكن أنا اللي ندور في الحوش من التوتر.
-> H036 — أصعب حاجة في مشوار المواد الغذائية مش المشوار… تذكر علاش مشيت.
+> H036 — أصعب حاجة في مشوار المواد الغذائية مش المشوار… تذكر ليش مشيت.
 > H037 — أحياناً اللي يوفر عليك فلوس هو السؤال قبل الشراء، مش التخفيض.
 > H038 — اللي يقول ما يبيش حلو، خليه آخر واحد يختار مكانه جنب الصينية.
 > H039 — أحلى هدية مرات ما تحتاجش تغليف كبير ولا مناسبة.
@@ -1009,14 +1011,14 @@ The following catalog is consolidated from the supplied Creative Lab 2.0. It ret
 
 *Ask something the reader can answer or wants answered.*
 
-> H051 — علاش آخر مقروضة في الصينية دايماً محدش يعرف من كلاها؟
+> H051 — ليش آخر مقروضة في الصينية دايماً ما حد يعرف من كلاها؟
 > H052 — منو اللي قال إن صوت المسجل يصلّح صوت السيارة؟
 > H053 — شن أكثر حاجة تفتح الثلاجة تدور عليها حتى وإنت مش جوعان؟
 > H054 — لو القطوس يكتب تقييم للأكل، شن بيكتب؟
 > H055 — شن أول سؤال تسأله قبل ما تطلب حاجة أونلاين؟
 > H056 — كيف تفرق بين حاجة تبيها وحاجة شريتها لأنك شفتها قدامك؟
 > H057 — شن أكثر حلو يذكرك بقعدات زمان؟
-> H058 — علاش الواحد يحس الطلبية تأخرت وهي توها طالعة؟
+> H058 — ليش الواحد يحس الطلبية تأخرت وهي توها طالعة؟
 > H059 — شن الفرق بين فحص السيارة وتخمين العطل؟
 > H060 — قهوة ولا شاهي مع المقروض؟ وليش؟
 
@@ -1210,7 +1212,7 @@ The following catalog is consolidated from the supplied Creative Lab 2.0. It ret
 **A01 / Four stages** — Hook → normal rule → small violation → escalation → payoff → optional sales bridge.
 > مقروض للضيوف → وحدة من الطرف → كل واحد وحدة → صينية فاضية.
 **A02 / Rule of three** — Two expected beats → third unexpected beat → stop.
-> حليب، خبزة، وحاجات ما نعرفش علاش شريتهن.
+> حليب، خبزة، وحاجات ما نعرفش ليش شريتهن.
 **A03 / Mock investigation** — Fictional headline → clues → suspect responses → comic verdict.
 > صينية ناقصة → آثار عسل → الكل ينفي → الحكم: صينيتين.
 **A04 / Dialogue sketch** — First speaker → second speaker → escalation → final reply.
@@ -1332,7 +1334,7 @@ The following catalog is consolidated from the supplied Creative Lab 2.0. It ret
 
 #### P07 / The failed mission — dialogue
 > «جيب خبزة وحليب، وما تتأخرش.»
-> مشيت، خذيت عصير وشيبس وبسكويت وحاجات حتى إنت مش عارف علاش شريتهن.
+> مشيت، خذيت عصير وشيبس وبسكويت وحاجات حتى إنت مش عارف ليش شريتهن.
 > روّحت للحوش، وأمك قالت: «وين الخبزة؟»
 > درت جولة تسوق كاملة… وفشلت في المهمة الأساسية. 😂
 > لو تبي تتأكد من توفر حاجة قبل ما تطلع، ابعتلنا رسالة.
@@ -2103,9 +2105,9 @@ Extract the following JSON object. It retains all 86 original baseline entries, 
     {"id": "east-008","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "بدت تدير في صوت","discouraged": ["بدت تصوت"],"meaning": "started making a noise","context": "car; hypothetical question or verified detail","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-009","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "المحرك","discouraged": ["الموتور"],"meaning": "engine","context": "vehicle","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-010","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "الفرينوات","discouraged": ["الفرامل"],"meaning": "brakes","context": "vehicle dialect; do not infer condition","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
-    {"id": "east-011","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "المبه علمت في الكوادرو","discouraged": ["اللمبة شاعلة في البطلون"],"meaning": "dashboard warning light came on","context": "vehicle; verify exact orthography and usage among speakers","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
+    {"id": "east-011","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "لامبه علمت في الكوادرو","discouraged": ["اللمبة شاعلة في الطبلون"],"meaning": "dashboard warning light came on","context": "vehicle; verify exact orthography and usage among speakers","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-012","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "بكره","discouraged": ["غدوة"],"meaning": "tomorrow","context": "edited Benghazi preference","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
-    {"id": "east-013","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "ما ترجاش","discouraged": ["لا تتسنى"],"meaning": "don't wait","context": "natural context; not fake urgency","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
+    {"id": "east-013","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "ما ترجاش","discouraged": ["لا تستنى"],"meaning": "don't wait","context": "natural context; not fake urgency","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-014","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "تديرها بيك","discouraged": ["تبرك بيك"],"meaning": "breaks down on you","context": "vehicle; no unsupported prediction","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-015","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "عالسريع","discouraged": ["بلا لف وبلا دوران"],"meaning": "quickly","context": "conditional; not unverified service speed","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-016","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "بيبان","discouraged": ["أبواب"],"meaning": "doors","context": "casual context; standard Arabic allowed for formal/hashtags","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
@@ -2118,7 +2120,7 @@ Extract the following JSON object. It retains all 86 original baseline entries, 
     {"id": "east-023","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "ما عنديش ما نلبس","discouraged": ["ما عنديش لبس"],"meaning": "nothing to wear","context": "playful clothing scene","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-024","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "ريح راسك","discouraged": ["ريح بالك"],"meaning": "relax","context": "casual","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-025","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "المشكله","discouraged": ["الحكاية"],"meaning": "problem","context": "when specifically meaning problem","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
-    {"id": "east-026","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "سهلة بكل","discouraged": ["ساهلة واجد"],"meaning": "very easy","context": "intensification","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
+    {"id": "east-026","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "ساهلة بكل","discouraged": ["ساهلة واجد"],"meaning": "very easy","context": "intensification","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-027","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "طرفين أو ثلاثة","discouraged": ["حبتين ثلاثة"],"meaning": "two or three pieces","context": "pieces; actual quantities only","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-028","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "تشري","discouraged": ["تتشرى"],"meaning": "buy","context": "you buy; contextual","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-029","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "تروّح","discouraged": ["ترجع"],"meaning": "go home","context": "return home context","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
@@ -2133,12 +2135,12 @@ Extract the following JSON object. It retains all 86 original baseline entries, 
     {"id": "east-038","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "سروال","discouraged": ["بنطلون"],"meaning": "pants","context": "clothing","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-039","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "جاكا","discouraged": ["جاكيت"],"meaning": "jacket","context": "مالية may apply depending on garment","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-040","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "صباط","discouraged": ["صندل"],"meaning": "sandals/slippers","context": "shape and context","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
-    {"id": "east-041","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "سيدرو","discouraged": ["حذاء رياضي"],"meaning": "sneakers","context": "كاويش alternative; confirm spelling and age variation","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
+    {"id": "east-041","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "كاويش (أو سبيدرو)","discouraged": ["حذاء رياضي"],"meaning": "sneakers","context": "كاويش alternative; confirm spelling and age variation","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-042","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "كندرة","discouraged": [],"meaning": "formal leather shoes","context": "shoe type","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-043","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "طاقية","discouraged": ["قبعة"],"meaning": "cap","context": "casual","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-044","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "خشم","discouraged": ["أنف"],"meaning": "nose","context": "everyday speech","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-045","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "أذان","discouraged": ["الأذنين"],"meaning": "ears","context": "everyday speech; context resolves ambiguity","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
-    {"id": "east-046","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "نشاب","discouraged": ["نشب"],"meaning": "mustache","context": "verify exact spelling from native","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
+    {"id": "east-046","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "شناب","discouraged": ["شنب"],"meaning": "mustache","context": "verify exact spelling from native","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-047","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "كراع","discouraged": ["رجل"],"meaning": "leg","context": "casual; forms كرعيك / على كرعيه","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-048","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "أمتكم","discouraged": [],"meaning": "well-made / done right","context": "job, repaired vehicle, source milk example; feminine أمتكمه; not smile or fashionable clothing","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
     {"id": "east-049","locale": "ar-LY-benghazi","region": "Benghazi","preferred": "قويه","discouraged": [],"meaning": "strong","context": "fabric or other strength if confirmed; smile usage per source","register": "casual_written","status": "user_source_preference_check_context","source": "User-supplied East Libyan Dialect and Copywriting System, sections 3–7 and 9"},
@@ -3258,7 +3260,7 @@ Extract the following JSON object. It retains all 86 original baseline entries, 
     {"id": "H033","family": "The reversal hook","section": "12.21","label": "المسجل خدمته ممتازة. العطل هو اللي مزال.","status": "mechanism_reference_only","source": "creative-lab-2.0"},
     {"id": "H034","family": "The reversal hook","section": "12.21","label": "القطوس مش عنده صاحب؛ عنده موظف مشتريات.","status": "mechanism_reference_only","source": "creative-lab-2.0"},
     {"id": "H035","family": "The reversal hook","section": "12.21","label": "الطلبية في الطريق، لكن أنا اللي ندور في الحوش من التوتر.","status": "mechanism_reference_only","source": "creative-lab-2.0"},
-    {"id": "H036","family": "The reversal hook","section": "12.21","label": "أصعب حاجة في مشوار المواد الغذائية مش المشوار… تذكر علاش مشيت.","status": "mechanism_reference_only","source": "creative-lab-2.0"},
+    {"id": "H036","family": "The reversal hook","section": "12.21","label": "أصعب حاجة في مشوار المواد الغذائية مش المشوار… تذكر ليش مشيت.","status": "mechanism_reference_only","source": "creative-lab-2.0"},
     {"id": "H037","family": "The reversal hook","section": "12.21","label": "أحياناً اللي يوفر عليك فلوس هو السؤال قبل الشراء، مش التخفيض.","status": "mechanism_reference_only","source": "creative-lab-2.0"},
     {"id": "H038","family": "The reversal hook","section": "12.21","label": "اللي يقول ما يبيش حلو، خليه آخر واحد يختار مكانه جنب الصينية.","status": "mechanism_reference_only","source": "creative-lab-2.0"},
     {"id": "H039","family": "The reversal hook","section": "12.21","label": "أحلى هدية مرات ما تحتاجش تغليف كبير ولا مناسبة.","status": "mechanism_reference_only","source": "creative-lab-2.0"},
@@ -3273,14 +3275,14 @@ Extract the following JSON object. It retains all 86 original baseline entries, 
     {"id": "H048","family": "The dialogue hook","section": "12.22","label": "«ما نبيش حلو.» قالها وهو يختار أقرب كرسي للصينية.","status": "mechanism_reference_only","source": "creative-lab-2.0"},
     {"id": "H049","family": "The dialogue hook","section": "12.22","label": "«شن اللي ناقص في الحوش؟» «كل شي إلا اللي في القائمة.»","status": "mechanism_reference_only","source": "creative-lab-2.0"},
     {"id": "H050","family": "The dialogue hook","section": "12.22","label": "«نبدّل القطعة؟» «خلينا نعرفوا سبب المشكلة الأول.»","status": "mechanism_reference_only","source": "creative-lab-2.0"},
-    {"id": "H051","family": "The question hook","section": "12.23","label": "علاش آخر مقروضة في الصينية دايماً محدش يعرف من كلاها؟","status": "mechanism_reference_only","source": "creative-lab-2.0"},
+    {"id": "H051","family": "The question hook","section": "12.23","label": "ليش آخر مقروضة في الصينية دايماً ما حد يعرف من كلاها؟","status": "mechanism_reference_only","source": "creative-lab-2.0"},
     {"id": "H052","family": "The question hook","section": "12.23","label": "منو اللي قال إن صوت المسجل يصلّح صوت السيارة؟","status": "mechanism_reference_only","source": "creative-lab-2.0"},
     {"id": "H053","family": "The question hook","section": "12.23","label": "شن أكثر حاجة تفتح الثلاجة تدور عليها حتى وإنت مش جوعان؟","status": "mechanism_reference_only","source": "creative-lab-2.0"},
     {"id": "H054","family": "The question hook","section": "12.23","label": "لو القطوس يكتب تقييم للأكل، شن بيكتب؟","status": "mechanism_reference_only","source": "creative-lab-2.0"},
     {"id": "H055","family": "The question hook","section": "12.23","label": "شن أول سؤال تسأله قبل ما تطلب حاجة أونلاين؟","status": "mechanism_reference_only","source": "creative-lab-2.0"},
     {"id": "H056","family": "The question hook","section": "12.23","label": "كيف تفرق بين حاجة تبيها وحاجة شريتها لأنك شفتها قدامك؟","status": "mechanism_reference_only","source": "creative-lab-2.0"},
     {"id": "H057","family": "The question hook","section": "12.23","label": "شن أكثر حلو يذكرك بقعدات زمان؟","status": "mechanism_reference_only","source": "creative-lab-2.0"},
-    {"id": "H058","family": "The question hook","section": "12.23","label": "علاش الواحد يحس الطلبية تأخرت وهي توها طالعة؟","status": "mechanism_reference_only","source": "creative-lab-2.0"},
+    {"id": "H058","family": "The question hook","section": "12.23","label": "ليش الواحد يحس الطلبية تأخرت وهي توها طالعة؟","status": "mechanism_reference_only","source": "creative-lab-2.0"},
     {"id": "H059","family": "The question hook","section": "12.23","label": "شن الفرق بين فحص السيارة وتخمين العطل؟","status": "mechanism_reference_only","source": "creative-lab-2.0"},
     {"id": "H060","family": "The question hook","section": "12.23","label": "قهوة ولا شاهي مع المقروض؟ وليش؟","status": "mechanism_reference_only","source": "creative-lab-2.0"},
     {"id": "H061","family": "The bold comic hook","section": "12.24","label": "لو المقروض عليه تأمين، شركة التأمين بتسكر من حوشنا.","status": "mechanism_reference_only","source": "creative-lab-2.0"},
