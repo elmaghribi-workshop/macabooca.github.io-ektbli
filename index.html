@@ -251,6 +251,7 @@ html[data-ui=light] .v7rec{background:#fff;color:#1A1220}
 .v7opt{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;border:1px solid var(--edge);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:16px;cursor:pointer;text-align:start}
 .v7ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(255,138,76,.14);color:#FFB27A}
 .v7cancel{padding:12px;border:0;background:none;color:var(--mute);font:inherit;font-size:15px;cursor:pointer}
+.v11why{font-size:12px!important;opacity:.7;direction:rtl;word-break:break-word}
 
 /* main action buttons always reachable */
 #precise{position:fixed!important;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom));width:calc(min(100vw,430px) - 32px)!important;z-index:25;margin:0!important}
@@ -1007,7 +1008,7 @@ $("#toCreate").onclick=()=>{
 $("#changeShop").onclick=()=>show("shop");
 function setOpen(o){$("#create").classList.toggle("open",o);$("#closedBox").hidden=o;$("#sheet").hidden=!o}
 $("#openMore").onclick=()=>setOpen(true);$("#closeMore").onclick=()=>setOpen(false);
-const onPhotoPick=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im0=new Image();im0.onload=()=>{const k=Math.min(1,1024/Math.max(im0.width,im0.height)),c=document.createElement("canvas");c.width=Math.round(im0.width*k);c.height=Math.round(im0.height*k);c.getContext("2d").drawImage(im0,0,0,c.width,c.height);st.photo=c.toDataURL("image/jpeg",.85);st.photoView=r.result;const b=$("#photoBox");b.classList.add("has");b.querySelector("img")?.remove();const im=document.createElement("img");im.src=st.photoView||st.photo;im.alt="صورة المنتج";b.appendChild(im)};im0.onerror=()=>toast("الصورة هذي ما انفتحتش، جرب صورة ثانية");im0.src=r.result};r.readAsDataURL(f)};$("#file").addEventListener("change",onPhotoPick);
+const onPhotoPick=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im0=new Image();im0.onload=()=>{const k=Math.min(1,896/Math.max(im0.width,im0.height)),c=document.createElement("canvas");c.width=Math.round(im0.width*k);c.height=Math.round(im0.height*k);c.getContext("2d").drawImage(im0,0,0,c.width,c.height);st.photo=c.toDataURL("image/jpeg",.8);st.photoView=r.result;const b=$("#photoBox");b.classList.add("has");b.querySelector("img")?.remove();const im=document.createElement("img");im.src=st.photoView||st.photo;im.alt="صورة المنتج";b.appendChild(im)};im0.onerror=()=>toast("الصورة هذي ما انفتحتش، جرب صورة ثانية");im0.src=r.result};r.readAsDataURL(f)};$("#file").addEventListener("change",onPhotoPick);
 let busy=false;
 async function make(tweak,ctype){
   if(busy)return;busy=true;thinking(true);
@@ -1754,13 +1755,14 @@ async function v5gemini(system,user,o,onText,maxTok){
  const parts=[{text:user}];
  if(o.photo&&!o.tweak){const m=o.photo.match(/^data:(image\/[a-z+]+);base64,(.+)$/);if(m)parts.push({inline_data:{mime_type:m[1],data:m[2]}})}
  if(st.voice&&!o.tweak){parts[0].text+="\n\n"+V7_VOICE;parts.push({inline_data:{mime_type:st.voice.mime,data:st.voice.data}})}
- const gc={maxOutputTokens:maxTok,temperature:1,thinkingConfig:{thinkingLevel:"LOW"}};
+ const gc={maxOutputTokens:maxTok,thinkingConfig:{thinkingLevel:"LOW"}};
  const body={system_instruction:{parts:[{text:system}]},contents:[{role:"user",parts}],generationConfig:gc};
  const srv=serverUrl(),model=encodeURIComponent(cfg.model||DEFAULT_MODEL);
  const url=srv||`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`;
  const headers={"Content-Type":"application/json"};if(srv)headers["X-Device-Id"]=deviceId;else headers["x-goog-api-key"]=cfg.key;
- const ctl=new AbortController();let idle=null;const total=setTimeout(()=>ctl.abort(),o.level==="deep"?90000:60000);
- const poke=()=>{clearTimeout(idle);idle=setTimeout(()=>ctl.abort(),20000)};
+ const ctl=new AbortController();let idle=null,started=false;const total=setTimeout(()=>ctl.abort(),o.level==="deep"?120000:90000);
+ const poke=()=>{clearTimeout(idle);idle=setTimeout(()=>ctl.abort(),started?25000:(o.level==="deep"?60000:45000))};
+ v11fr="";v11bl="";
  try{
   poke();
   const send=()=>fetch(url,{method:"POST",headers,body:JSON.stringify(body),signal:ctl.signal});
@@ -1768,24 +1770,27 @@ async function v5gemini(system,user,o,onText,maxTok){
   if(!r.ok&&r.status===400){let m="";try{m=JSON.stringify(await r.clone().json())}catch(e){}if(/think/i.test(m)){delete gc.thinkingConfig;r=await send()}}
   if(srv){const rem=r.headers.get("X-Remaining");if(rem!==null)setLeft(+rem,+(r.headers.get("X-Limit")||10))}
   if(!r.ok){let m="",c="";try{const e=(await r.json()).error||{};m=e.message||"";c=e.code}catch(e){}const er=Error(m);er.status=r.status;er.limit=c==="limit";if(er.limit)setLeft(0,quota&&quota.limit);throw er}
-  const pick=j=>(j?.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||"").join("");
+  const pick=j=>{v11meta(j);return (j?.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||"").join("")};
   let text="";
   if(!srv&&r.body&&r.body.getReader){
    const rd=r.body.getReader(),dec=new TextDecoder();let buf="";
-   for(;;){const {done,value}=await rd.read();if(done)break;poke();buf+=dec.decode(value,{stream:true});
+   for(;;){const {done,value}=await rd.read();if(done)break;started=true;poke();buf+=dec.decode(value,{stream:true});
     let k;while((k=buf.indexOf("\n"))>=0){const line=buf.slice(0,k).trim();buf=buf.slice(k+1);if(!line.startsWith("data:"))continue;const d=line.slice(5).trim();if(!d||d==="[DONE]")continue;try{const piece=pick(JSON.parse(d));if(piece){text+=piece;onText&&onText(text)}}catch(e){}}}
    const last=buf.trim();if(last.startsWith("data:")){try{text+=pick(JSON.parse(last.slice(5)))}catch(e){}}
   }else{const raw=await r.text();
    try{const j=JSON.parse(raw);text=Array.isArray(j)?j.map(pick).join(""):pick(j)}catch(e){text=raw.split("\n").filter(l=>l.startsWith("data:")).map(l=>{try{return pick(JSON.parse(l.slice(5)))}catch(x){return ""}}).join("")}
    onText&&onText(text)}
-  if(!text.trim()){const e=Error("Empty Gemini response");e.invalidResponse=true;throw e}
+  if(!text.trim()){const e=Error("Empty Gemini response"+(v11bl?" · blocked: "+v11bl:"")+(v11fr?" · finish: "+v11fr:""));e.invalidResponse=true;e.blocked=!!v11bl||/SAFETY|PROHIBITED|BLOCK|RECITATION|SPII|IMAGE/i.test(v11fr);e.maxTokens=v11fr==="MAX_TOKENS";
+   if(e.maxTokens&&maxTok<8192)return v5gemini(system,user,o,onText,8192);
+   throw e}
   return text;
- }finally{clearTimeout(idle);clearTimeout(total)}
+ }catch(e){if(e&&e.name==="AbortError"){const er=Error(started?"stream stalled":"no answer in time");er.name="AbortError";er.timeout=true;throw er}throw e}
+ finally{clearTimeout(idle);clearTimeout(total)}
 }
 async function v5claude(system,user,o,onText){
  const opts={modelTier:"complex",cache:false};
  if(onText)opts.onText=({text})=>{if(text&&text!=="Thinking...")onText(text)};
- if(o.photo&&!o.tweak){try{if((await CL.limits()).images)opts.images=[await (await fetch(o.photo)).blob()]}catch(e){}}
+ if(o.photo&&!o.tweak){let ok=false;try{ok=!!(await CL.limits()).images}catch(e){}const bl=v11blob(o.photo);if(ok&&bl)opts.images=[bl];else{const e=Error("images not available here");e.noImages=true;throw e}}
  const r=await CL(system+"\n\n=== الطلب ===\n"+user,opts);
  const t=r&&r.text||"";if(!t.trim()){const e=Error("empty");e.invalidResponse=true;throw e}
  return t;
@@ -2007,7 +2012,7 @@ async function v6ai(o){
    for(let attempt=0;attempt<2;attempt++){
     try{const p=await v5run(o,eng);v6stop(true);return p}
     catch(e){last=e;
-     const transient=e.name==="AbortError"||e instanceof TypeError||e.invalidResponse||(e.status>=500)||e.code==="error";
+     const transient=(e instanceof TypeError||(e.invalidResponse&&!e.blocked)||(e.status>=500)||e.code==="error")&&!e.noImages&&!e.timeout;
      if(!(transient&&attempt===0))break;
      v6phase("think");
     }
@@ -2103,6 +2108,42 @@ const v6modeBase=updateMode;
 updateMode=function(){v6modeBase();const t=$("#modeTag");if(t)t.textContent=t.textContent.replace(/\s*\((Gemini)\)|\s*Claude|\s*\(Gemini\)/g,"").replace("يكتب بذكاء","يكتب بالذكاء")};
 
 v6layout();v6speed();
+/* =====================================================================
+   v12 · fast like the Gemini app: Gemini 3.6 Flash with minimal thinking,
+   no deprecated sampling settings, relaxed safety filters, auto fallback
+   ===================================================================== */
+const V12_FAST="gemini-3.6-flash",V12_SMART="gemini-flash-latest";
+if(!cfg.modelPicked&&(!cfg.model||cfg.model===DEFAULT_MODEL||cfg.model==="gemini-flash-lite-latest")){cfg.model=V12_FAST;saveCfg()}
+const V12_SAFETY=["HARM_CATEGORY_HARASSMENT","HARM_CATEGORY_HATE_SPEECH","HARM_CATEGORY_SEXUALLY_EXPLICIT","HARM_CATEGORY_DANGEROUS_CONTENT"].map(category=>({category,threshold:"BLOCK_NONE"}));
+const v6fetch=window.fetch;
+window.fetch=async function(input,init){
+ const url=typeof input==="string"?input:input&&input.url||"";
+ if(!/generativelanguage\.googleapis\.com\/v1beta\/models\/[^/:]+:(stream)?[gG]enerateContent/.test(url)||!init||typeof init.body!=="string")return v6fetch(input,init);
+ let body;try{body=JSON.parse(init.body)}catch(e){return v6fetch(input,init)}
+ const gc=body.generationConfig=body.generationConfig||{};
+ delete gc.temperature;delete gc.topP;delete gc.topK;
+ if(!body.safetySettings)body.safetySettings=V12_SAFETY;
+ let r=await v6fetch(url,{...init,body:JSON.stringify(body)});
+ /* safety settings not accepted → send again without them */
+ if(!r.ok&&r.status===400){let m="";try{m=JSON.stringify(await r.clone().json())}catch(e){}
+  if(/safety/i.test(m)){delete body.safetySettings;r=await v6fetch(url,{...init,body:JSON.stringify(body)})}}
+ /* fast model not available on this key → use the latest Flash and remember */
+ if(!r.ok&&(r.status===404||r.status===400)&&url.includes("/models/"+V12_FAST+":")){let m="";try{m=JSON.stringify(await r.clone().json())}catch(e){}
+  if(r.status===404||/not found|not supported|unknown model/i.test(m)){
+   const u2=url.replace("/models/"+V12_FAST+":","/models/"+V12_SMART+":");cfg.model=V12_SMART;saveCfg();
+   if(body.generationConfig&&body.generationConfig.thinkingConfig)body.generationConfig.thinkingConfig.thinkingLevel="LOW";
+   r=await v6fetch(u2,{...init,body:JSON.stringify(body)})}}
+ return r;
+};
+/* speed choice in settings: fast is the default */
+(function(){const box=$("#v6speed");if(!box)return;const m=$("#gModel");
+ const set=(b,label,sub,model)=>{b.querySelector("b").textContent=label;b.querySelector("span").textContent=sub;b.dataset.model=model;b.onclick=()=>{m.value=model;cfg.model=model;cfg.modelPicked=true;saveCfg();paint();updateMode()}};
+ const btns=box.querySelectorAll("button");
+ const paint=()=>btns.forEach(b=>b.setAttribute("aria-pressed",String((cfg.model||V12_FAST)===b.dataset.model)));
+ set(btns[0],"⚡ سريع","Gemini 3.6 Flash · الافتراضي",V12_FAST);set(btns[1],"✦ أذكى","أحدث Flash · أبطأ شوية",V12_SMART);
+ box.prepend(btns[0]);if(m){m.value=cfg.model;m.addEventListener("input",paint)}paint();
+})();
+
 /* =====================================================================
    v7 · voice idea (mic), camera-or-gallery photo, punchy normal default
    ===================================================================== */
@@ -2280,6 +2321,37 @@ v5examples=function(o,max=4){
  const score=p=>/\[عادي، كلام إنسان/.test(p)?0:/مضحك\]/.test(p)?3:p.length<=420?1:2;
  return list.map((p,i)=>({p,i})).sort((a,b)=>score(a.p)-score(b.p)||a.p.length-b.p.length).slice(0,3).map(x=>x.p);
 };
+/* =====================================================================
+   v11 · photo reliability: safe image upload, clear reasons, fallback
+   ===================================================================== */
+let v11fr="",v11bl="",v11lastErr=null;
+function v11meta(j){const c=j&&j.candidates&&j.candidates[0];if(c&&c.finishReason)v11fr=c.finishReason;if(j&&j.promptFeedback&&j.promptFeedback.blockReason)v11bl=j.promptFeedback.blockReason}
+function v11blob(dataUrl){const m=String(dataUrl||"").match(/^data:([^;,]+);base64,(.+)$/);if(!m)return null;try{const bin=atob(m[2]);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:m[1]})}catch(e){return null}}
+const v9msgBase=v5msg;
+v5msg=function(o){const m=v9msgBase(o);return o._photoFailed?"ملاحظة: صاحب المحل بعث صورة بس ما وصلتش. اكتب من الكلام والمعلومات اللي عندك، وما توصفش الصورة.\n\n"+m:m};
+const v6aiBase=v6ai;
+async function v11ai(o){
+ v11lastErr=null;
+ try{return await v6aiBase(o)}
+ catch(e){
+  v11lastErr=e;console.warn("AI error",e);
+  const keyProblem=e.limit||e.status===429||e.status===401||e.status===403||(e.status===400&&/api key|key not valid|API_KEY/i.test(e.message||""));
+  if(o.photo&&!o.tweak&&!keyProblem&&!o._photoFailed){
+   try{const p=await v6aiBase({...o,photo:null,_photoFailed:true});p.img=o.photo;v11lastErr=null;toast("ما قدرتش نقرا الصورة هالمرة، كتبت المنشور من كلامك");return p}
+   catch(e2){v11lastErr=e2;throw e2}
+  }
+  throw e;
+ }
+}
+aiPost=v11ai;claudePost=v11ai;
+const v6failureBase=failureV;
+failureV=function(message,retry){
+ v6failureBase(message,retry);
+ const e=v11lastErr,box=$("#aiFailureV");if(!e||!box)return;
+ const why=[e.status?"HTTP "+e.status:"",e.timeout?"ما وصلش رد في الوقت":"",e.noImages?"الصور مش متاحة هنا":"",String(e.message||e.code||"").slice(0,140)].filter(Boolean).join(" · ");
+ if(why){const p=nodeV("p","v11why","السبب: "+why);box.insertBefore(p,box.children[1]||null)}
+};
+
 
 
 

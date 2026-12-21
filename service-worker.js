@@ -1,5 +1,5 @@
 /* اكتبلي v7 · public assets only */
-const CACHE="ektbli-studio-v10-20261221";
+const CACHE="ektbli-studio-v12-20261221";
 const base=new URL("./",self.registration.scope);
 const assets=["./","index.html","brain.md","manifest.json","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png"].map(x=>new URL(x,base).href);
 const allowed=new Set(assets);
